@@ -15,7 +15,10 @@ import type { PaginatingEndpoints } from "@octokit/plugin-paginate-rest"
 
 dotenv.config()
 const octokit = new Octokit({ auth: process.env.GITHUB_KEY })
-const notion = new Client({ auth: process.env.NOTION_KEY })
+const notion = new Client({
+  auth: process.env.NOTION_KEY,
+  notionVersion: "2026-12-01",
+})
 
 const OPERATION_BATCH_SIZE = 10
 

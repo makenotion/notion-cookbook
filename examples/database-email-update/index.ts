@@ -17,7 +17,10 @@ import type {
 
 config()
 SendGrid.setApiKey(String(process.env.SENDGRID_KEY))
-const notion = new Client({ auth: process.env.NOTION_KEY })
+const notion = new Client({
+  auth: process.env.NOTION_KEY,
+  notionVersion: "2026-12-01",
+})
 
 const databaseId = process.env.NOTION_DATABASE_ID
 
@@ -86,6 +89,7 @@ async function getTasksFromNotionDatabase(): Promise<Array<TaskResult>> {
 
     const { results, next_cursor } = await notion.dataSources.query({
       data_source_id: database.data_sources[0].id,
+      filter_properties: ["Name", "Status"],
       start_cursor: cursor,
     })
     pages.push(...results)

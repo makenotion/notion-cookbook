@@ -15,7 +15,10 @@ config()
 
 import * as faker from "faker"
 
-const notion = new Client({ auth: process.env["NOTION_KEY"] })
+const notion = new Client({
+  auth: process.env["NOTION_KEY"],
+  notionVersion: "2026-12-01",
+})
 
 const startTime = new Date()
 startTime.setSeconds(0, 0)
@@ -280,7 +283,7 @@ async function exerciseWriting(
 
 async function exerciseReading(
   dataSourceId: string,
-  _properties: GetDataSourceResponse["properties"]
+  properties: GetDataSourceResponse["properties"]
 ) {
   console.log("\n\n********* Exercising Reading *********\n\n")
   // Query and print every page created since this run began.
@@ -307,7 +310,7 @@ async function exerciseReading(
       numNewRows++
       console.log(`New page: ${page.id}`)
 
-      for (const [name, property] of Object.entries(page.properties)) {
+      for (const [name, property] of Object.entries(properties)) {
         const propertyResponse = await notion.pages.properties.retrieve({
           page_id: page.id,
           property_id: property.id,

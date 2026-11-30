@@ -5,7 +5,10 @@ import { Client, isFullDatabase } from "@notionhq/client"
 config()
 
 const app = express()
-const notion = new Client({ auth: process.env.NOTION_KEY })
+const notion = new Client({
+  auth: process.env.NOTION_KEY,
+  notionVersion: "2026-12-01",
+})
 
 // http://expressjs.com/en/starter/static-files.html
 app.use(express.static("public"))
