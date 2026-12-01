@@ -18,11 +18,11 @@ function requireEnv(name: string): string {
 }
 
 // NOTION_BASE_URL and NOTION_VERSION are optional overrides for non-default
-// hosts. Leave them blank to use api.notion.com and the SDK's default version.
+// hosts. Leave them blank to use api.notion.com and Notion-Version 2026-12-01.
 const notion = new Client({
   auth: requireEnv("NOTION_API_KEY"),
   baseUrl: process.env.NOTION_BASE_URL || undefined,
-  notionVersion: process.env.NOTION_VERSION || undefined,
+  notionVersion: process.env.NOTION_VERSION || "2026-12-01",
 })
 
 const dataSourceId = requireEnv("NOTION_DATA_SOURCE_ID")

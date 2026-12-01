@@ -7,7 +7,7 @@ config()
 const pageId = process.env.NOTION_PAGE_ID
 const apiKey = process.env.NOTION_API_KEY
 
-const notion = new Client({ auth: apiKey })
+const notion = new Client({ auth: apiKey, notionVersion: "2026-12-01" })
 
 /*
 ---------------------------------------------------------------------------
@@ -38,6 +38,7 @@ async function queryDataSource(dataSourceId) {
   // options: https://developers.notion.com/reference/post-database-query-filter.
   const lastOrderedIn2023 = await notion.dataSources.query({
     data_source_id: dataSourceId,
+    filter_properties: ["Grocery item", "Price", "Last ordered"],
     filter: {
       property: "Last ordered",
       date: {

@@ -15,7 +15,10 @@ import type { PaginatingEndpoints } from "@octokit/plugin-paginate-rest"
 
 dotenv.config()
 const octokit = new Octokit({ auth: process.env.GITHUB_KEY })
-const notion = new Client({ auth: process.env.NOTION_KEY })
+const notion = new Client({
+  auth: process.env.NOTION_KEY,
+  notionVersion: "2026-12-01",
+})
 
 const databaseId = process.env.NOTION_DATABASE_ID
 const OPERATION_BATCH_SIZE = 10
@@ -84,6 +87,7 @@ async function getIssuesFromNotionDataSource() {
   while (shouldContinue) {
     const { results, next_cursor } = await notion.dataSources.query({
       data_source_id: database.data_sources[0].id,
+      filter_properties: ["Issue Number"],
       start_cursor: cursor,
     })
     pages.push(...results)
