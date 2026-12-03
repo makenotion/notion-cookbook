@@ -451,11 +451,6 @@ body {
 	position: absolute;
 	inset: 0;
 	overflow: hidden;
-}
-
-.wb-skel-rect {
-	position: absolute;
-	border-radius: var(--radius-4);
 	background: var(--bg-muted);
 }
 

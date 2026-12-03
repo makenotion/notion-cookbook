@@ -706,20 +706,7 @@ export function Whiteboard({ store }: { store: WhiteboardStore }) {
 				{tool} tool. {selectionMessage}
 			</p>
 			{isLoading ? (
-				<div className="wb-skeleton" aria-hidden="true">
-					<div
-						className="wb-skel-rect"
-						style={{ left: 56, top: 64, width: 160, height: 160 }}
-					/>
-					<div
-						className="wb-skel-rect"
-						style={{ left: 318, top: 212, width: 160, height: 160 }}
-					/>
-					<div
-						className="wb-skel-rect"
-						style={{ left: 330, top: 96, width: 140, height: 20 }}
-					/>
-				</div>
+				<div className="wb-skeleton" aria-hidden="true" />
 			) : (
 				<svg className="wb-canvas" aria-hidden="true">
 					<g transform={`translate(${pan[0]} ${pan[1]})`}>

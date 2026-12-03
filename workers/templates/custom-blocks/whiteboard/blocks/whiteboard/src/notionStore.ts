@@ -16,7 +16,7 @@ import {
   isItemType,
   parsePoints,
 } from "./model"
-import { validateWhiteboardBindings } from "./schema"
+import { snapshotSetupIssues } from "./schema"
 
 const DATA_SOURCE_KEY = "items"
 const WRITE_DEBOUNCE_MS = 500
@@ -436,7 +436,7 @@ export function useNotionStore(): WhiteboardStore {
     loadError: hasLoadError
       ? "Couldn't load the whiteboard database. Map a database to the “items” key in the block settings."
       : null,
-    setupIssues: validateWhiteboardBindings(snapshot?.propertyIdsByKey ?? {}),
+    setupIssues: snapshotSetupIssues(snapshot),
     saveState,
     createItem,
     updateItem,
