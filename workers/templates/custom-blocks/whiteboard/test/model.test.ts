@@ -12,7 +12,7 @@ import {
   parsePoints,
 } from "../blocks/whiteboard/src/model"
 import {
-  snapshotSetupIssues,
+  sourceSetupIssues,
   validateWhiteboardBindings,
 } from "../blocks/whiteboard/src/schema"
 
@@ -60,7 +60,7 @@ test("geometry helpers sample, bound, hit-test, and snap strokes", () => {
 
 test("whiteboard setup reports required fields without mappings", () => {
   assert.deepEqual(
-    validateWhiteboardBindings({ title: "title-id", type: undefined }),
+    validateWhiteboardBindings((key) => key === "title"),
     [
       { property: "Type", message: "Map this field to a Select property." },
       { property: "Color", message: "Map this field to a Select property." },
@@ -81,41 +81,24 @@ test("whiteboard setup reports required fields without mappings", () => {
   )
 })
 
-const ALL_BINDINGS = {
-  title: "title-id",
-  type: "type-id",
-  color: "color-id",
-  x: "x-id",
-  y: "y-id",
-  width: "width-id",
-  height: "height-id",
-  points: "points-id",
-  strokeWidth: "stroke-width-id",
-  z: "z-id",
-}
-
 test("whiteboard setup accepts all required property bindings", () => {
-  assert.deepEqual(validateWhiteboardBindings(ALL_BINDINGS), [])
-})
-
-test("whiteboard setup stays quiet while loading or after a query error", () => {
-  assert.deepEqual(snapshotSetupIssues(undefined), [])
   assert.deepEqual(
-    snapshotSetupIssues({ isLoading: true, propertyIdsByKey: {} }),
+    validateWhiteboardBindings(() => true),
     []
   )
 })
 
-test("whiteboard setup reports unmapped fields once the items query settles", () => {
+test("whiteboard setup waits for available metadata", () => {
   assert.deepEqual(
-    snapshotSetupIssues({ isLoading: false, propertyIdsByKey: ALL_BINDINGS }),
+    sourceSetupIssues({ status: "success", type: "loading" }),
     []
   )
   assert.deepEqual(
-    snapshotSetupIssues({
-      isLoading: false,
-      propertyIdsByKey: { ...ALL_BINDINGS, z: undefined },
-    }),
-    [{ property: "Z", message: "Map this field to a Number property." }]
+    sourceSetupIssues({ status: "success", type: "not_bound" }),
+    []
+  )
+  assert.deepEqual(
+    sourceSetupIssues({ status: "success", type: "unavailable" }),
+    []
   )
 })

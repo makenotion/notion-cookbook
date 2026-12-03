@@ -1,14 +1,11 @@
-import { useCallback, useMemo, useRef, useState } from "react"
-import type { NotionDateInput } from "@notionhq/custom-blocks"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import type { NotionDate, NotionRichTextItem } from "@notionhq/custom-blocks"
 import {
   NotionDataSource,
   type DataSourceQueryItem,
+  type DataSourceState,
 } from "@notionhq/custom-blocks/data-sources"
-import {
-  createPage,
-  NotionPage,
-  type NotionPageData,
-} from "@notionhq/custom-blocks/pages"
+import { createPage, type NotionPageData } from "@notionhq/custom-blocks/pages"
 import { useQuerySubscription } from "@notionhq/custom-blocks/react"
 import type {
   CellKey,
@@ -24,29 +21,29 @@ const HABITS_KEY = "habits"
 const LOG_KEY = "log"
 const ROW_LIMIT = 999
 const QUERY_OPTIONS = { limit: ROW_LIMIT }
-const HABITS_QUERY = NotionDataSource.fromKey(HABITS_KEY).createQuery()
-const LOG_QUERY = NotionDataSource.fromKey(LOG_KEY).createQuery()
-const EMPTY_ROWS: readonly DataSourceQueryItem[] = []
+const HABITS_SOURCE = NotionDataSource.fromKey(HABITS_KEY)
+const LOG_SOURCE = NotionDataSource.fromKey(LOG_KEY)
+const HABITS_QUERY = HABITS_SOURCE.createQuery()
+const LOG_QUERY = LOG_SOURCE.createQuery()
 
 /**
  * Date-only values use `YYYY-MM-DD`; datetime values use ISO 8601. Keeping the
  * first ten characters gives both forms the calendar day without timezone shifts.
  */
-function parseDate(value: NotionDateInput | null): string | null {
+function parseDate(value: NotionDate | null): string | null {
   return value?.start.slice(0, 10) ?? null
 }
 
 function parseRelation(row: NotionPageData): string | null {
   const property = row.getPropertyByKey("habit")
-  return property?.type === "relation"
+  return property?.type === "relation" && !property.restricted
     ? (property.relation[0]?.id ?? null)
     : null
 }
 
-function readTextSegment(segment: Record<string, unknown>): string {
-  const plainText = segment["plain_text"]
-  if (typeof plainText === "string") return plainText
-  const text = segment["text"]
+function readTextSegment(segment: NotionRichTextItem): string {
+  if (segment.plainText !== undefined) return segment.plainText
+  const text = segment.text
   return typeof text === "object" &&
     text !== null &&
     "content" in text &&
@@ -55,47 +52,62 @@ function readTextSegment(segment: Record<string, unknown>): string {
     : ""
 }
 
-function parseHabit(row: NotionPageData): Habit {
+function parseHabit({ page, data: row }: DataSourceQueryItem): Habit {
   const title = row.getPropertyByKey("name")
   const name =
-    title?.type === "title"
+    title?.type === "title" && !title.restricted
       ? title.title.map(readTextSegment).join("").trim()
       : ""
   const iconProperty = row.getPropertyByKey("icon")
   const icon =
-    iconProperty?.type === "rich_text"
-      ? iconProperty.rich_text.map(readTextSegment).join("").trim()
+    iconProperty?.type === "rich_text" && !iconProperty.restricted
+      ? iconProperty.richText.map(readTextSegment).join("").trim()
       : ""
   const colorProperty = row.getPropertyByKey("color")
   const colorValue =
     colorProperty?.type === "select" ? colorProperty.select?.name : undefined
   // Unknown or missing color -> neutral gray, never a broken slot.
   const color = isHabitColor(colorValue) ? colorValue : "gray"
-  return { id: row.pageKey, name: name || "Untitled", icon, color }
+  return { id: page.target.pageId, name: name || "Untitled", icon, color }
 }
 
 type LogRow = { id: string; key: CellKey }
 
-function parseLog(row: NotionPageData): LogRow | null {
+function parseLog({ page, data: row }: DataSourceQueryItem): LogRow | null {
   const dateProperty = row.getPropertyByKey("date")
   const date = parseDate(
     dateProperty?.type === "date" ? dateProperty.date : null
   )
   const habitId = parseRelation(row)
   if (!date || !habitId) return null
-  return { id: row.pageKey, key: cellKey(habitId, date) }
+  return { id: page.target.pageId, key: cellKey(habitId, date) }
+}
+
+function useSourceMetadata(source: NotionDataSource): DataSourceState {
+  const [state, setState] = useState<DataSourceState>({
+    status: "success",
+    type: "loading",
+  })
+  useEffect(() => source.subscribe(setState), [source])
+  return state
+}
+
+function hasProperties(state: DataSourceState, keys: string[]): boolean {
+  return (
+    state.status === "success" &&
+    state.type === "available" &&
+    keys.every((key) => state.getPropertyByKey(key) !== null)
+  )
 }
 
 export function useNotionStore(): HabitStore {
   const habitsResult = useQuerySubscription(HABITS_QUERY, QUERY_OPTIONS)
   const logResult = useQuerySubscription(LOG_QUERY, QUERY_OPTIONS)
-  const habitsSnapshot =
-    habitsResult.status === "success" ? habitsResult.value : undefined
-  const logSnapshot =
-    logResult.status === "success" ? logResult.value : undefined
-  const habitRows = habitsSnapshot?.items ?? EMPTY_ROWS
-  const logRows = logSnapshot?.items ?? EMPTY_ROWS
-  const hasMoreLogs = logSnapshot?.hasMore ?? false
+  const habitsMetadata = useSourceMetadata(HABITS_SOURCE)
+  const logMetadata = useSourceMetadata(LOG_SOURCE)
+  const habitRows = habitsResult.items
+  const logRows = logResult.items
+  const hasMoreLogs = logResult.hasMore
 
   // Optimistic overlay on top of host-delivered rows.
   // addedByKey: cellKey -> created page id ("" while the create is in flight).
@@ -112,8 +124,8 @@ export function useNotionStore(): HabitStore {
   // all row ids are kept so toggling off deletes every duplicate.
   const serverLogs = useMemo(() => {
     const byKey = new Map<CellKey, string[]>()
-    for (const { data } of logRows) {
-      const log = parseLog(data)
+    for (const row of logRows) {
+      const log = parseLog(row)
       if (!log) continue
       const ids = byKey.get(log.key)
       if (ids) ids.push(log.id)
@@ -127,8 +139,8 @@ export function useNotionStore(): HabitStore {
   const logWindowStart = useMemo(() => {
     if (!hasMoreLogs) return undefined
     let min: string | undefined
-    for (const { data } of logRows) {
-      const log = parseLog(data)
+    for (const row of logRows) {
+      const log = parseLog(row)
       if (!log) continue
       const date = log.key.slice(log.key.indexOf("|") + 1)
       if (min === undefined || date < min) min = date
@@ -137,7 +149,7 @@ export function useNotionStore(): HabitStore {
   }, [hasMoreLogs, logRows])
 
   const habits = useMemo(() => {
-    const fromServer = habitRows.map(({ data }) => parseHabit(data))
+    const fromServer = habitRows.map(parseHabit)
     const seen = new Set(fromServer.map((h) => h.id))
     const extras = localHabits.filter((h) => !seen.has(h.id))
     return [...fromServer, ...extras]
@@ -170,7 +182,7 @@ export function useNotionStore(): HabitStore {
         })
         const habitName = habitsById.get(habitId)?.name ?? "Habit"
         const result = await createPage({
-          parent: { type: "data_source_key", dataSourceKey: LOG_KEY },
+          parent: LOG_SOURCE,
           properties: {
             name: {
               type: "title",
@@ -183,7 +195,7 @@ export function useNotionStore(): HabitStore {
           },
         })
         if (result.status === "success") {
-          const pageId = result.page.getKey()
+          const pageId = result.page.target.pageId
           setAddedByKey((prev) => new Map(prev).set(key, pageId))
           return true
         }
@@ -208,7 +220,7 @@ export function useNotionStore(): HabitStore {
       if (ids.size === 0) return false
       setRemovedKeys((prev) => new Set(prev).add(key))
       const results = await Promise.all(
-        [...ids].map((id) => NotionPage.fromKey(id).archive())
+        [...ids].map((id) => LOG_SOURCE.page(id).archive())
       )
       if (results.every((r) => r.status === "success")) return true
       // Revert.
@@ -249,7 +261,7 @@ export function useNotionStore(): HabitStore {
         { id: tempId, name, icon, color, pending: true },
       ])
       const result = await createPage({
-        parent: { type: "data_source_key", dataSourceKey: HABITS_KEY },
+        parent: HABITS_SOURCE,
         properties: {
           name: {
             type: "title",
@@ -257,13 +269,13 @@ export function useNotionStore(): HabitStore {
           },
           icon: {
             type: "rich_text",
-            rich_text: [{ type: "text", text: { content: icon } }],
+            richText: [{ type: "text", text: { content: icon } }],
           },
           color: { type: "select", select: { name: color } },
         },
       })
       if (result.status === "success") {
-        const pageId = result.page.getKey()
+        const pageId = result.page.target.pageId
         setLocalHabits((prev) =>
           prev.map((h) =>
             h.id === tempId ? { id: pageId, name, icon, color } : h
@@ -284,23 +296,20 @@ export function useNotionStore(): HabitStore {
   let status: StoreStatus = "ready"
   let unboundDetail: string | undefined
   const missingBinding =
-    !habitsSnapshot?.propertyIdsByKey.name ||
-    !habitsSnapshot?.propertyIdsByKey.icon ||
-    !habitsSnapshot?.propertyIdsByKey.color ||
-    !logSnapshot?.propertyIdsByKey.name ||
-    !logSnapshot?.propertyIdsByKey.date ||
-    !logSnapshot?.propertyIdsByKey.habit
-  const dataSourceError =
-    habitsResult.status === "error"
-      ? habitsResult.error
-      : logResult.status === "error"
-        ? logResult.error
-        : undefined
+    !hasProperties(habitsMetadata, ["name", "icon", "color"]) ||
+    !hasProperties(logMetadata, ["name", "date", "habit"])
+  const dataSourceError = [
+    habitsResult,
+    logResult,
+    habitsMetadata,
+    logMetadata,
+  ].find((result) => result.status === "error")?.error
   if (
     habitsResult.status === "loading" ||
     logResult.status === "loading" ||
-    (habitsSnapshot?.isLoading && habitRows.length === 0) ||
-    (logSnapshot?.isLoading && logRows.length === 0)
+    (habitsMetadata.status === "success" &&
+      habitsMetadata.type === "loading") ||
+    (logMetadata.status === "success" && logMetadata.type === "loading")
   ) {
     status = "loading"
   } else if (dataSourceError || missingBinding) {

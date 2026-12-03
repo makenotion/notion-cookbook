@@ -4,6 +4,7 @@ This directory contains developer documentation for working with Notion's APIs a
 
 ## Guides
 
+- [Custom Blocks SDK](./custom-blocks-sdk.md) - Read and follow pages, data sources, and user profiles in custom blocks.
 - [Integrating an MCP client with Notion MCP](./mcp-client-integration.md) - Build an MCP client that connects to Notion's MCP server using OAuth 2.0
 
 ## Additional resources
