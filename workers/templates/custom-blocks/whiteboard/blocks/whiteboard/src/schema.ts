@@ -70,3 +70,21 @@ export function validateWhiteboardBindings(
 
   return issues
 }
+
+/**
+ * Setup issues for the items query snapshot. Bindings are only known once a
+ * snapshot has settled: before the first snapshot (or while metadata reloads)
+ * `propertyIdsByKey` is empty, so validating it would flag every field as
+ * unmapped. Query errors have no snapshot here and surface as a load error.
+ */
+export function snapshotSetupIssues(
+  snapshot:
+    | {
+        isLoading: boolean
+        propertyIdsByKey: Record<string, string | undefined>
+      }
+    | undefined
+): WhiteboardSetupIssue[] {
+  if (!snapshot || snapshot.isLoading) return []
+  return validateWhiteboardBindings(snapshot.propertyIdsByKey)
+}
