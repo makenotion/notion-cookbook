@@ -57,4 +57,16 @@ worker.customBlock("habitTracker", {
       },
     },
   },
+  pages: {},
+  grants: [
+    {
+      action: "page.read",
+      resource: ["data_source:habits", "data_source:log"],
+    },
+    {
+      action: "page.insert",
+      resource: ["data_source:habits", "data_source:log"],
+    },
+    { action: "page.archive", resource: "data_source:log" },
+  ],
 })

@@ -35,4 +35,6 @@ worker.customBlock("orgChart", {
       },
     },
   },
+  pages: {},
+  grants: [{ action: "page.read", resource: "data_source:people" }],
 })
