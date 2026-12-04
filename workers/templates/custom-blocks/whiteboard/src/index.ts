@@ -78,4 +78,11 @@ worker.customBlock("whiteboard", {
       },
     },
   },
+  pages: {},
+  grants: [
+    { action: "page.read", resource: "data_source:items" },
+    { action: "page.insert", resource: "data_source:items" },
+    { action: "page.update", resource: "data_source:items" },
+    { action: "page.archive", resource: "data_source:items" },
+  ],
 })

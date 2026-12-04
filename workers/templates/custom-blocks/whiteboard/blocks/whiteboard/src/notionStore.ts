@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { NotionDataSource } from "@notionhq/custom-blocks/data-sources"
+import type { NotionRichTextItem } from "@notionhq/custom-blocks"
+import {
+  NotionDataSource,
+  type DataSourceQueryItem,
+  type DataSourceState,
+} from "@notionhq/custom-blocks/data-sources"
 import {
   createPage,
   type NotionPage,
   type NotionPageData,
   type NotionPagePropertyValue,
-  type NotionPagePropertyInputValue,
+  type NotionPagePropertyWrite,
 } from "@notionhq/custom-blocks/pages"
 import { useQuerySubscription } from "@notionhq/custom-blocks/react"
 import type { BoardItem, WhiteboardStore, SaveState } from "./model"
@@ -16,20 +21,20 @@ import {
   isItemType,
   parsePoints,
 } from "./model"
-import { snapshotSetupIssues } from "./schema"
+import { sourceSetupIssues } from "./schema"
 
 const DATA_SOURCE_KEY = "items"
 const WRITE_DEBOUNCE_MS = 500
 /** Notion rich text segments cap at 2000 chars; stay under it. */
 const TEXT_CHUNK = 1900
-const ITEMS_QUERY = NotionDataSource.fromKey(DATA_SOURCE_KEY).createQuery()
+const ITEMS_SOURCE = NotionDataSource.fromKey(DATA_SOURCE_KEY)
+const ITEMS_QUERY = ITEMS_SOURCE.createQuery()
 
 type ItemPatch = Partial<Omit<BoardItem, "id">>
 
-function readTextSegment(segment: Record<string, unknown>): string {
-  const plainText = segment["plain_text"]
-  if (typeof plainText === "string") return plainText
-  const text = segment["text"]
+function readTextSegment(segment: NotionRichTextItem): string {
+  if (segment.plainText !== undefined) return segment.plainText
+  const text = segment.text
   return typeof text === "object" &&
     text !== null &&
     "content" in text &&
@@ -39,10 +44,10 @@ function readTextSegment(segment: Record<string, unknown>): string {
 }
 
 function richTextContent(property: NotionPagePropertyValue | null): string {
-  if (property?.type === "rich_text") {
-    return property.rich_text.map(readTextSegment).join("")
+  if (property?.type === "rich_text" && !property.restricted) {
+    return property.richText.map(readTextSegment).join("")
   }
-  if (property?.type === "title") {
+  if (property?.type === "title" && !property.restricted) {
     return property.title.map(readTextSegment).join("")
   }
   return ""
@@ -61,7 +66,7 @@ function numberValue(
     : fallback
 }
 
-function rowToItem(row: NotionPageData): BoardItem | null {
+function rowToItem({ page, data: row }: DataSourceQueryItem): BoardItem | null {
   const typeProperty = row.getPropertyByKey("type")
   const type =
     typeProperty?.type === "select" ? typeProperty.select?.name : undefined
@@ -70,7 +75,7 @@ function rowToItem(row: NotionPageData): BoardItem | null {
   const colorValue =
     colorProperty?.type === "select" ? colorProperty.select?.name : undefined
   return {
-    id: row.pageKey,
+    id: page.target.pageId,
     type,
     title: richTextContent(row.getPropertyByKey("title")),
     color: isItemColor(colorValue)
@@ -88,9 +93,9 @@ function rowToItem(row: NotionPageData): BoardItem | null {
   }
 }
 
-function chunkedText(content: string): Array<Record<string, unknown>> {
+function chunkedText(content: string): NotionRichTextItem[] {
   if (content.length === 0) return []
-  const out: Array<Record<string, unknown>> = []
+  const out: NotionRichTextItem[] = []
   for (let i = 0; i < content.length; i += TEXT_CHUNK) {
     out.push({
       type: "text",
@@ -103,8 +108,8 @@ function chunkedText(content: string): Array<Record<string, unknown>> {
 /** Build write values keyed by semantic key from a partial item. */
 function patchToProperties(
   patch: ItemPatch
-): Record<string, NotionPagePropertyInputValue> {
-  const props: Record<string, NotionPagePropertyInputValue> = {}
+): Record<string, NotionPagePropertyWrite> {
+  const props: Record<string, NotionPagePropertyWrite> = {}
   if (patch.title !== undefined) {
     props.title = { type: "title", title: chunkedText(patch.title) }
   }
@@ -130,7 +135,7 @@ function patchToProperties(
   if (patch.points !== undefined) {
     props.points = {
       type: "rich_text",
-      rich_text: chunkedText(encodePoints(patch.points)),
+      richText: chunkedText(encodePoints(patch.points)),
     }
   }
   return props
@@ -143,10 +148,17 @@ function patchToProperties(
  */
 export function useNotionStore(): WhiteboardStore {
   const result = useQuerySubscription(ITEMS_QUERY, { limit: 999 })
-  const snapshot = result.status === "success" ? result.value : undefined
-  const rows = snapshot?.items
-  const isLoading = snapshot?.isLoading ?? result.status === "loading"
-  const hasLoadError = result.status === "error"
+  const [metadata, setMetadata] = useState<DataSourceState>({
+    status: "success",
+    type: "loading",
+  })
+  useEffect(() => ITEMS_SOURCE.subscribe(setMetadata), [])
+  const { items: rows, status: queryStatus } = result
+  const hasLoadError =
+    queryStatus === "error" ||
+    metadata.status === "error" ||
+    metadata.type === "not_bound" ||
+    metadata.type === "unavailable"
 
   const [local, setLocal] = useState<BoardItem[] | null>(null)
   const [saveState, setSaveState] = useState<SaveState>("idle")
@@ -167,14 +179,14 @@ export function useNotionStore(): WhiteboardStore {
   const errorUntil = useRef(0)
   const idleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const pageCache = useRef(new Map<string, NotionPage>())
-  for (const { page, data } of rows ?? []) {
-    pageCache.current.set(data.pageKey, page)
+  for (const { page } of rows) {
+    pageCache.current.set(page.target.pageId, page)
   }
   const localSeq = useRef(0)
 
   // Reconcile each settled snapshot while preserving local creates and unconfirmed writes.
   useEffect(() => {
-    if (isLoading || rows === undefined) return
+    if (queryStatus !== "success") return
 
     const localIdByPageId = new Map<string, string>()
     for (const [localId, pageId] of pageIds.current) {
@@ -183,8 +195,8 @@ export function useNotionStore(): WhiteboardStore {
 
     const synced: BoardItem[] = []
     const syncedIds = new Set<string>()
-    for (const { data } of rows) {
-      const remoteItem = rowToItem(data)
+    for (const row of rows) {
+      const remoteItem = rowToItem(row)
       if (!remoteItem) continue
 
       const localId = localIdByPageId.get(remoteItem.id) ?? remoteItem.id
@@ -208,7 +220,7 @@ export function useNotionStore(): WhiteboardStore {
       )
       return [...synced, ...localOnly].sort((a, b) => a.z - b.z)
     })
-  }, [isLoading, rows])
+  }, [queryStatus, rows])
 
   useEffect(() => {
     const timerMap = timers.current
@@ -349,15 +361,15 @@ export function useNotionStore(): WhiteboardStore {
 
       beginWrite()
       void createPage({
-        parent: { type: "data_source_key", dataSourceKey: DATA_SOURCE_KEY },
+        parent: ITEMS_SOURCE,
         properties: patchToProperties(withTitle),
       })
         .then((result) => {
           if (result.status === "success") {
             if (pageIds.current.has(localId)) {
-              const pageKey = result.page.getKey()
-              pageIds.current.set(localId, pageKey)
-              pageCache.current.set(pageKey, result.page)
+              const pageId = result.page.target.pageId
+              pageIds.current.set(localId, pageId)
+              pageCache.current.set(pageId, result.page)
               baselines.current.set(localId, { ...withTitle, id: localId })
             } else {
               // Item was deleted while the create was in flight.
@@ -432,11 +444,15 @@ export function useNotionStore(): WhiteboardStore {
 
   return {
     items: local ?? [],
-    isLoading: local === null && !hasLoadError,
+    isLoading:
+      !hasLoadError &&
+      (local === null ||
+        queryStatus === "loading" ||
+        metadata.type === "loading"),
     loadError: hasLoadError
       ? "Couldn't load the whiteboard database. Map a database to the “items” key in the block settings."
       : null,
-    setupIssues: snapshotSetupIssues(snapshot),
+    setupIssues: sourceSetupIssues(metadata),
     saveState,
     createItem,
     updateItem,

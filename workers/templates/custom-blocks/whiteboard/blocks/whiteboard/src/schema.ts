@@ -1,3 +1,4 @@
+import type { DataSourceState } from "@notionhq/custom-blocks/data-sources"
 import type { WhiteboardSetupIssue } from "./model"
 import type { NotionPropertyType } from "@notionhq/custom-blocks"
 
@@ -55,12 +56,12 @@ function typeLabel(type: NotionPropertyType): string {
 }
 
 export function validateWhiteboardBindings(
-  propertyIdsByKey: Record<string, string | undefined>
+  isMapped: (key: string) => boolean
 ): WhiteboardSetupIssue[] {
   const issues: WhiteboardSetupIssue[] = []
 
   for (const requirement of WHITEBOARD_SCHEMA_REQUIREMENTS) {
-    if (!propertyIdsByKey[requirement.key]) {
+    if (!isMapped(requirement.key)) {
       issues.push({
         property: requirement.label,
         message: `Map this field to a ${typeLabel(requirement.type)} property.`,
@@ -71,20 +72,11 @@ export function validateWhiteboardBindings(
   return issues
 }
 
-/**
- * Setup issues for the items query snapshot. Bindings are only known once a
- * snapshot has settled: before the first snapshot (or while metadata reloads)
- * `propertyIdsByKey` is empty, so validating it would flag every field as
- * unmapped. Query errors have no snapshot here and surface as a load error.
- */
-export function snapshotSetupIssues(
-  snapshot:
-    | {
-        isLoading: boolean
-        propertyIdsByKey: Record<string, string | undefined>
-      }
-    | undefined
+export function sourceSetupIssues(
+  source: DataSourceState
 ): WhiteboardSetupIssue[] {
-  if (!snapshot || snapshot.isLoading) return []
-  return validateWhiteboardBindings(snapshot.propertyIdsByKey)
+  if (source.status !== "success" || source.type !== "available") return []
+  return validateWhiteboardBindings(
+    (key) => source.getPropertyByKey(key) !== null
+  )
 }

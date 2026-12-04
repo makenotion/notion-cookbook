@@ -13,4 +13,6 @@ worker.customBlock("helloWorld", {
   slashCommand: "hello-world",
   version: 1,
   dataSources: {},
+  pages: {},
+  grants: [],
 })
