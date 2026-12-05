@@ -12,85 +12,45 @@ import {
 
 const run = (events: QueryEvent<string>[], from = initialQuery<string>()) =>
   events.reduce<QueryState<string>>(reduceQuery, from)
-const snap = (items: string[], isLoading = false) => ({
-  type: "snapshot" as const,
-  snapshot: { items, isLoading },
+const success = (items: string[], hasMore = false): QueryEvent<string> => ({
+  status: "success",
+  items,
+  hasMore,
 })
 
 describe("reduceQuery", () => {
-  it("keeps the partial-count flag with the last good rows until a new result", () => {
-    const partial = reduceQuery(initialQuery<string>(), {
-      type: "snapshot",
-      snapshot: { items: ["a"], isLoading: false, hasMore: true },
+  it("distinguishes loading from a successful result with no rows", () => {
+    expect(run([{ status: "loading" }]).loaded).toBe(false)
+    expect(run([success([])])).toMatchObject({ loaded: true, items: [] })
+  })
+
+  it("keeps the previous rows while a changed query reloads", () => {
+    const settled = run([success(["a", "b"])])
+    const reloading = run([{ status: "loading" }], settled)
+    expect(reloading).toMatchObject({ loaded: true, items: ["a", "b"] })
+    expect(run([success(["c"])], reloading).items).toEqual(["c"])
+  })
+
+  it("keeps partial results visible through an error and clears it on recovery", () => {
+    const failed = run([
+      success(["a"], true),
+      { status: "error", error: { message: "offline" } },
+    ])
+    expect(failed).toMatchObject({
+      items: ["a"],
+      hasMore: true,
+      hasData: true,
+      loaded: true,
+      error: { message: "offline" },
     })
-    const failed = reduceQuery(partial, {
-      type: "snapshot",
-      snapshot: {
-        items: [],
-        isLoading: false,
-        hasMore: false,
-        error: { message: "offline" },
-      },
-    })
-    expect(failed).toMatchObject({ items: ["a"], hasMore: true })
-    const recovered = reduceQuery(failed, {
-      type: "snapshot",
-      snapshot: { items: [], isLoading: false, hasMore: false },
-    })
+    const recovered = run([success([])], failed)
     expect(recovered).toMatchObject({ items: [], hasMore: false })
     expect(recovered.error).toBeUndefined()
   })
 
-  it("ignores the SDK's empty placeholder before the first result", () => {
-    const state = run([snap([])])
-    expect(state.loaded).toBe(false)
-    expect(run([snap([]), snap([], true)]).loaded).toBe(false)
-  })
-
-  it("is loaded after the query was seen loading, even with no rows", () => {
-    const state = run([snap([]), snap([], true), snap([])])
-    expect(state).toMatchObject({ loaded: true, items: [] })
-  })
-
-  it("is loaded at once by a snapshot with rows", () => {
-    expect(run([snap(["a"])])).toMatchObject({ loaded: true, items: ["a"] })
-  })
-
-  it("keeps the previous rows while a changed query reloads", () => {
-    const settled = run([snap([], true), snap(["a", "b"])])
-    const reloading = run(
-      [{ type: "resubscribe" }, snap([]), snap([], true)],
-      settled
-    )
-    expect(reloading).toMatchObject({ loaded: true, items: ["a", "b"] })
-    expect(run([snap(["c"])], reloading).items).toEqual(["c"])
-  })
-
-  it("settles on an error and keeps the rows", () => {
-    const settled = run([snap(["a"])])
-    const failed = reduceQuery(settled, {
-      type: "snapshot",
-      snapshot: { items: [], isLoading: false, error: { message: "nope" } },
-    })
-    expect(failed).toMatchObject({ loaded: true, hasData: true, items: ["a"] })
-    expect(failed.error?.message).toBe("nope")
-  })
-
   it("marks a first-time error as loaded but without data", () => {
-    const failed = reduceQuery(initialQuery<string>(), {
-      type: "snapshot",
-      snapshot: { items: [], isLoading: false, error: { message: "429" } },
-    })
+    const failed = run([{ status: "error", error: { message: "429" } }])
     expect(failed).toMatchObject({ loaded: true, hasData: false, items: [] })
-  })
-
-  it("settles on timeout only if the query never showed as loading", () => {
-    const timeout = {
-      type: "timeout" as const,
-      snapshot: { items: [], isLoading: false },
-    }
-    expect(run([snap([]), timeout]).loaded).toBe(true)
-    expect(run([snap([], true), timeout]).loaded).toBe(false)
   })
 })
 
