@@ -8,14 +8,14 @@ import {
   UsersRound,
 } from "lucide-react"
 import { openPage } from "@notionhq/custom-blocks/navigation"
-import type { NotionPageData } from "@notionhq/custom-blocks/pages"
+import { NotionPage } from "@notionhq/custom-blocks/pages"
 
 import { Avatar, AvatarFallback, AvatarImage } from "./components/ui/avatar"
 import { Badge } from "./components/ui/badge"
 import { Button } from "./components/ui/button"
 import { Card, CardContent, CardFooter } from "./components/ui/card"
 import { researchActivity } from "./derive"
-import { profileLinks, text } from "./meeting"
+import { profileLinks, text, type PageRow } from "./meeting"
 
 function initials(name: string) {
   return name
@@ -26,7 +26,7 @@ function initials(name: string) {
     .join("")
 }
 
-function ProfileActivity({ row, now }: { row: NotionPageData; now: number }) {
+function ProfileActivity({ row, now }: { row: PageRow; now: number }) {
   const counts = researchActivity([row], now)
   if (counts.done || counts.unrequested) return null
   return (
@@ -48,13 +48,7 @@ function ProfileActivity({ row, now }: { row: NotionPageData; now: number }) {
   )
 }
 
-export function PersonCard({
-  person,
-  now,
-}: {
-  person: NotionPageData
-  now: number
-}) {
+export function PersonCard({ person, now }: { person: PageRow; now: number }) {
   const email = text(person.getPropertyByKey("Email"))
   const name = text(person.getPropertyByKey("Name")) || email
   const role = text(person.getPropertyByKey("Role"))
@@ -81,7 +75,9 @@ export function PersonCard({
                 className="profile-name"
                 title={`Open ${name}'s profile`}
                 onClick={() =>
-                  void openPage(person.pageKey, { mode: "side_peek" })
+                  void openPage(NotionPage.fromId(person.pageId), {
+                    mode: "side_peek",
+                  })
                 }
               >
                 <span>{name}</span>
@@ -165,8 +161,8 @@ export function CompanyCard({
   now,
 }: {
   domain: string
-  company: NotionPageData | undefined
-  attendees: NotionPageData[]
+  company: PageRow | undefined
+  attendees: PageRow[]
   now: number
 }) {
   const name = company
@@ -189,7 +185,9 @@ export function CompanyCard({
                   className="profile-name"
                   title={`Open ${name}'s profile`}
                   onClick={() =>
-                    void openPage(company.pageKey, { mode: "side_peek" })
+                    void openPage(NotionPage.fromId(company.pageId), {
+                      mode: "side_peek",
+                    })
                   }
                 >
                   <span>{name}</span>
