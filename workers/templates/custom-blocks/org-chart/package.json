@@ -13,7 +13,7 @@
     "npm": ">=10.9.9"
   },
   "devDependencies": {
-    "@notionhq/custom-blocks": "^0.9.0",
+    "@notionhq/custom-blocks": "^0.10.0",
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -25,7 +25,7 @@
     "vite": "^8.3.4"
   },
   "dependencies": {
-    "@notionhq/workers": ">=0.0.0"
+    "@notionhq/workers": ">=0.9.10"
   },
   "allowScripts": {
     "esbuild@0.28.1": true,
