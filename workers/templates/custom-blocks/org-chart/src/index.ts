@@ -16,11 +16,15 @@ worker.customBlock("orgChart", {
   dataSources: {
     people: {
       name: "People",
-      description:
-        "People in the organization. Each row is a person with a role and a relation to their manager.",
+      description: "One row per person, with their role and manager.",
       icon: { type: "emoji", emoji: "🌳" },
       properties: {
         name: { name: "Name", type: "title" },
+        person: {
+          name: "Person",
+          description: "The workspace member this row represents",
+          type: "people",
+        },
         role: {
           name: "Role",
           description: "The person's role or job title",
@@ -28,9 +32,8 @@ worker.customBlock("orgChart", {
         },
         reportsTo: {
           name: "Reports to",
-          description:
-            "Relation to this person's manager (a row in the same database)",
-          type: "relation",
+          description: "The workspace member who manages this person",
+          type: "people",
         },
       },
     },

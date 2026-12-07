@@ -217,7 +217,7 @@
     {
       "id": "habit-tracker",
       "title": "Habit tracker custom block",
-      "summary": "Render a month-at-a-glance habit grid with streaks inside a Notion page, backed by Habits and Habits Log databases.",
+      "summary": "Render a month-at-a-glance habit grid with streaks inside a Notion page. Habits Log stores the habit's page ID in a text property.",
       "path": "workers/templates/custom-blocks/habit-tracker",
       "kind": "worker-custom-block",
       "status": "ready",
@@ -236,7 +236,7 @@
     {
       "id": "org-chart",
       "title": "Org chart custom block",
-      "summary": "Render a tree org chart inside a Notion page from a People database with a self-referencing Reports to relation.",
+      "summary": "Render a tree org chart inside a Notion page from a People database with Person and Reports to properties.",
       "path": "workers/templates/custom-blocks/org-chart",
       "kind": "worker-custom-block",
       "status": "ready",

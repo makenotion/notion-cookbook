@@ -5,7 +5,7 @@ import {
   type DataSourceQueryItem,
   type DataSourceState,
 } from "@notionhq/custom-blocks/data-sources"
-import { createPage, type NotionPageData } from "@notionhq/custom-blocks/pages"
+import { createPage } from "@notionhq/custom-blocks/pages"
 import { useQuerySubscription } from "@notionhq/custom-blocks/react"
 import type {
   CellKey,
@@ -32,13 +32,6 @@ const LOG_QUERY = LOG_SOURCE.createQuery()
  */
 function parseDate(value: NotionDate | null): string | null {
   return value?.start.slice(0, 10) ?? null
-}
-
-function parseRelation(row: NotionPageData): string | null {
-  const property = row.getPropertyByKey("habit")
-  return property?.type === "relation" && !property.restricted
-    ? (property.relation[0]?.id ?? null)
-    : null
 }
 
 function readTextSegment(segment: NotionRichTextItem): string {
@@ -78,7 +71,11 @@ function parseLog({ page, data: row }: DataSourceQueryItem): LogRow | null {
   const date = parseDate(
     dateProperty?.type === "date" ? dateProperty.date : null
   )
-  const habitId = parseRelation(row)
+  const habitProperty = row.getPropertyByKey("habitId")
+  const habitId =
+    habitProperty?.type === "rich_text" && !habitProperty.restricted
+      ? habitProperty.richText.map(readTextSegment).join("").trim()
+      : ""
   if (!date || !habitId) return null
   return { id: page.target.pageId, key: cellKey(habitId, date) }
 }
@@ -191,7 +188,10 @@ export function useNotionStore(): HabitStore {
               ],
             },
             date: { type: "date", date: { start: date } },
-            habit: { type: "relation", relation: [{ id: habitId }] },
+            habitId: {
+              type: "rich_text",
+              richText: [{ type: "text", text: { content: habitId } }],
+            },
           },
         })
         if (result.status === "success") {
@@ -297,7 +297,7 @@ export function useNotionStore(): HabitStore {
   let unboundDetail: string | undefined
   const missingBinding =
     !hasProperties(habitsMetadata, ["name", "icon", "color"]) ||
-    !hasProperties(logMetadata, ["name", "date", "habit"])
+    !hasProperties(logMetadata, ["name", "date", "habitId"])
   const dataSourceError = [
     habitsResult,
     logResult,
@@ -316,7 +316,7 @@ export function useNotionStore(): HabitStore {
     status = "unbound"
     unboundDetail =
       dataSourceError?.message ??
-      "Map the habit and log data sources and their required properties in the block settings."
+      "Map the required properties in the block settings, including a text Habit ID property in Habits Log."
   }
 
   return useMemo(

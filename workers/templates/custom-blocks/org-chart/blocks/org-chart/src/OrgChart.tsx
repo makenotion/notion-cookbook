@@ -1205,8 +1205,8 @@ function SetupState(): ReactNode {
 				<div className="oc-setup-card" role="status">
 					<div className="oc-setup-title">Set up your org chart</div>
 					<p className="oc-setup-body">
-						Map a People database with Name, Role, and a Reports to relation to
-						see your org.
+						Map a People database with Name, Role, and two Person properties.
+						Select the workspace member in Person and their manager in Reports to.
 					</p>
 				</div>
 			</div>
