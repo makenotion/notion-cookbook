@@ -49,10 +49,10 @@ worker.customBlock("habitTracker", {
           name: "Date",
           type: "date",
         },
-        habit: {
-          name: "Habit",
-          description: "Relation to the Habits database",
-          type: "relation",
+        habitId: {
+          name: "Habit ID",
+          description: "The tracker fills this with the habit's page ID",
+          type: "rich_text",
         },
       },
     },

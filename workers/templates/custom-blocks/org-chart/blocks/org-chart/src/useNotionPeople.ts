@@ -31,14 +31,16 @@ export function useNotionPeople(): OrgDataState {
     }
     if (
       metadata.type !== "available" ||
-      !["name", "role", "reportsTo"].every(
+      !["name", "person", "role", "reportsTo"].every(
         (key) => metadata.getPropertyByKey(key) !== null
       )
     ) {
       return { status: "unbound" }
     }
 
-    const people: Person[] = []
+    const pageIdsByUserId = new Map<string, string>()
+    const rows: (Omit<Person, "managerIds"> & { managerUserIds: string[] })[] =
+      []
     for (const { page, data } of result.items) {
       const nameProperty = data.getPropertyByKey("name")
       const name =
@@ -46,25 +48,43 @@ export function useNotionPeople(): OrgDataState {
           ? nameProperty.title.map(readTextSegment).join("").trim()
           : ""
       if (name === "") continue
+      const id = page.target.pageId
+      const personProperty = data.getPropertyByKey("person")
+      const user =
+        personProperty?.type === "people" && !personProperty.restricted
+          ? personProperty.people.find((item) => item.object === "user")
+          : undefined
+      if (user && !pageIdsByUserId.has(user.id)) {
+        pageIdsByUserId.set(user.id, id)
+      }
       const roleProperty = data.getPropertyByKey("role")
       const role =
         roleProperty?.type === "rich_text" && !roleProperty.restricted
           ? roleProperty.richText.map(readTextSegment).join("").trim()
           : ""
-      const relationProperty = data.getPropertyByKey("reportsTo")
-      const managerIds =
-        relationProperty?.type === "relation" && !relationProperty.restricted
-          ? relationProperty.relation.map((pointer) => pointer.id)
+      const managerProperty = data.getPropertyByKey("reportsTo")
+      const managerUserIds =
+        managerProperty?.type === "people" && !managerProperty.restricted
+          ? managerProperty.people
+              .filter((item) => item.object === "user")
+              .map((item) => item.id)
           : []
-      people.push({
-        id: page.target.pageId,
+      rows.push({
+        id,
         name,
         role,
-        managerIds,
+        managerUserIds,
         icon: toPersonIcon(data.icon) ?? undefined,
       })
     }
-    if (people.length === 0) return { status: "empty" }
+    if (rows.length === 0) return { status: "empty" }
+    const people = rows.map(({ managerUserIds, ...person }) => ({
+      ...person,
+      managerIds: managerUserIds.flatMap((userId) => {
+        const pageId = pageIdsByUserId.get(userId)
+        return pageId === undefined ? [] : [pageId]
+      }),
+    }))
     return { status: "ready", people }
   }, [result, metadata])
 }

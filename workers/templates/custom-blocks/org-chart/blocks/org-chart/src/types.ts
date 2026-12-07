@@ -6,7 +6,7 @@ export type Person = {
   id: string
   name: string
   role: string
-  /** Raw relation pointers to this person's manager(s). First valid one wins. */
+  /** Page IDs of this person's managers. First valid one wins. */
   managerIds: string[]
   icon?: PersonIcon
 }

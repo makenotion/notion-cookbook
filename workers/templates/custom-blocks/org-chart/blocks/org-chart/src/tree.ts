@@ -21,7 +21,7 @@ export type Forest = {
 }
 
 /**
- * Build a forest from flat rows. Roots are people whose manager relation is
+ * Build a forest from flat rows. Roots are people whose manager is
  * empty or points outside the row set. Cycles are broken by cutting the
  * manager edge of one member of the cycle, which surfaces it as a root.
  */
