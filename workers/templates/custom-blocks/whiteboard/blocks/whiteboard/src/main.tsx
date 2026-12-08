@@ -1,6 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { CustomBlockInitializationError } from "@notionhq/custom-blocks";
+import {
+	CustomBlockInitializationError,
+	getInstance,
+} from "@notionhq/custom-blocks";
 import { NotionCustomBlock, useTheme } from "@notionhq/custom-blocks/react";
 import "./nds.css";
 import "./index.css";
@@ -11,14 +14,20 @@ import { WHITEBOARD_SCHEMA_GUIDE } from "./schema";
 
 const params = new URLSearchParams(window.location.search);
 // Dev harness: render standalone with an in-memory store when not hosted
-// inside Notion (?mock=1) or when running as a top-level tab.
+// inside Notion (?mock=1) or when running as a top-level tab. Add
+// ?instance=page to show the board as a custom page.
 const isMock = params.has("mock") || window.parent === window;
+const mockInstanceType = params.get("instance") === "page" ? "page" : "block";
 
 function MockRoot() {
 	const theme = params.get("theme") === "dark" ? "dark" : "light";
 	const store = useMockStore();
 	return (
-		<div className="nds" data-display-mode={theme}>
+		<div
+			className="nds"
+			data-display-mode={theme}
+			data-instance-type={mockInstanceType}
+		>
 			<Whiteboard store={store} />
 		</div>
 	);
@@ -27,8 +36,15 @@ function MockRoot() {
 function NotionApp() {
 	const theme = useTheme();
 	const store = useNotionStore();
+	// "page" means a custom page. The host sizes the frame to the page, and
+	// index.css makes the board fill it.
+	const instanceType = getInstance().type;
 	return (
-		<div className="nds" data-display-mode={theme}>
+		<div
+			className="nds"
+			data-display-mode={theme}
+			data-instance-type={instanceType}
+		>
 			<Whiteboard store={store} />
 		</div>
 	);
