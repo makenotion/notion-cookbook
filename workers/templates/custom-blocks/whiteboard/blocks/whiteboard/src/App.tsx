@@ -25,7 +25,6 @@ import { Toolbar, ToolOptions } from "./Toolbar";
 import type { Tool } from "./Toolbar";
 
 const STICKY_SIZE = 160;
-const VIEWPORT_HEIGHT = 480;
 const WORLD_WIDTH = 2400;
 const WORLD_HEIGHT = 1600;
 const ERASE_FADE_MS = 130;
@@ -51,10 +50,14 @@ function clamp(n: number, min: number, max: number): number {
 	return Math.min(Math.max(n, min), Math.max(min, max));
 }
 
-function clampPan([x, y]: Point, viewportWidth: number): Point {
+function clampPan(
+	[x, y]: Point,
+	viewportWidth: number,
+	viewportHeight: number,
+): Point {
 	return [
 		clamp(x, Math.min(0, viewportWidth - WORLD_WIDTH), 0),
-		clamp(y, VIEWPORT_HEIGHT - WORLD_HEIGHT, 0),
+		clamp(y, Math.min(0, viewportHeight - WORLD_HEIGHT), 0),
 	];
 }
 
@@ -360,6 +363,7 @@ export function Whiteboard({ store }: { store: WhiteboardStore }) {
 							panDrag.origin[1] + screen[1] - panDrag.start[1],
 						],
 						rootRef.current?.clientWidth ?? 600,
+						rootRef.current?.clientHeight ?? 480,
 					),
 				);
 				return;
@@ -495,18 +499,21 @@ export function Whiteboard({ store }: { store: WhiteboardStore }) {
 				e.deltaMode === WheelEvent.DOM_DELTA_LINE
 					? 18
 					: e.deltaMode === WheelEvent.DOM_DELTA_PAGE
-						? VIEWPORT_HEIGHT
+						? root.clientHeight
 						: 1;
 			setPan(([x, y]) =>
 				clampPan(
 					[x - e.deltaX * scale, y - e.deltaY * scale],
 					root.clientWidth,
+					root.clientHeight,
 				),
 			);
 		};
 
 		const resizeObserver = new ResizeObserver(() => {
-			setPan((current) => clampPan(current, root.clientWidth));
+			setPan((current) =>
+				clampPan(current, root.clientWidth, root.clientHeight),
+			);
 		});
 		resizeObserver.observe(root);
 		root.addEventListener("wheel", handleWheel, { passive: false });

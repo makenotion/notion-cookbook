@@ -70,6 +70,12 @@ body {
 	overscroll-behavior: none;
 }
 
+/* A custom page gets the whole frame from the host, so fill it. Blocks keep
+   their fixed 480px height. */
+.nds[data-instance-type="page"] :is(.wb-root, .wb-setup) {
+	height: 100dvh;
+}
+
 .wb-root:focus-visible {
 	border-color: var(--wb-selection);
 	box-shadow: inset 0 0 0 1px var(--wb-selection);
