@@ -16,6 +16,7 @@ import type {
 } from "./types"
 import { cellKey, HABIT_COLORS, isHabitColor } from "./types"
 import { todayYmd } from "./dates"
+import { compareCreatedTime } from "./order"
 
 const HABITS_KEY = "habits"
 const LOG_KEY = "log"
@@ -146,7 +147,14 @@ export function useNotionStore(): HabitStore {
   }, [hasMoreLogs, logRows])
 
   const habits = useMemo(() => {
-    const fromServer = habitRows.map(parseHabit)
+    // Without sorts, Notion returns new rows first. The add control is at the
+    // bottom, so show the oldest habit first. Then a new habit stays at the
+    // bottom when the host returns its row.
+    const fromServer = [...habitRows]
+      .sort((a, b) =>
+        compareCreatedTime(a.data.createdTime, b.data.createdTime)
+      )
+      .map(parseHabit)
     const seen = new Set(fromServer.map((h) => h.id))
     const extras = localHabits.filter((h) => !seen.has(h.id))
     return [...fromServer, ...extras]
