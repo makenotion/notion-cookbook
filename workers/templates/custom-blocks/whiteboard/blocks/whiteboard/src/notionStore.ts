@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import type { NotionRichTextItem } from "@notionhq/custom-blocks"
 import {
   NotionDataSource,
@@ -13,6 +19,12 @@ import {
   type NotionPagePropertyWrite,
 } from "@notionhq/custom-blocks/pages"
 import { useQuerySubscription } from "@notionhq/custom-blocks/react"
+import {
+  ItemSync,
+  type ItemPatch,
+  type SyncHost,
+  type SyncRow,
+} from "./itemSync"
 import type { BoardItem, WhiteboardStore, SaveState } from "./model"
 import {
   autoLabel,
@@ -24,13 +36,10 @@ import {
 import { sourceSetupIssues } from "./schema"
 
 const DATA_SOURCE_KEY = "items"
-const WRITE_DEBOUNCE_MS = 500
 /** Notion rich text segments cap at 2000 chars; stay under it. */
 const TEXT_CHUNK = 1900
 const ITEMS_SOURCE = NotionDataSource.fromKey(DATA_SOURCE_KEY)
 const ITEMS_QUERY = ITEMS_SOURCE.createQuery()
-
-type ItemPatch = Partial<Omit<BoardItem, "id">>
 
 function readTextSegment(segment: NotionRichTextItem): string {
   if (segment.plainText !== undefined) return segment.plainText
@@ -141,10 +150,42 @@ function patchToProperties(
   return props
 }
 
+const NOTION_HOST: SyncHost<NotionPage> = {
+  create: async (item) => {
+    const result = await createPage({
+      parent: ITEMS_SOURCE,
+      properties: patchToProperties(item),
+    })
+    if (result.status === "success") {
+      return { ok: true, pageId: result.page.target.pageId, page: result.page }
+    }
+    console.warn("whiteboard: create failed", result.error)
+    return { ok: false }
+  },
+  update: async (page, patch) => {
+    const result = await page.updateByKey({
+      properties: patchToProperties(patch),
+    })
+    if (result.status !== "success") {
+      console.warn("whiteboard: update failed", result.error)
+    }
+    return result.status === "success"
+  },
+  archive: async (page) => {
+    const result = await page.archive()
+    // A row already gone (deleted twice, or removed in Notion) is fine.
+    if (result.status !== "success") {
+      console.warn("whiteboard: delete failed", result.error)
+    }
+    return result.status === "success"
+  },
+}
+
 /**
- * Notion-backed whiteboard store: reconciles live rows with optimistic local
- * state, debounces writes (~500ms), creates/deletes pages eagerly.
- * Failed writes revert quietly; a small inline wisp shows save status.
+ * Notion-backed whiteboard store. ItemSync keeps one entry per item, so live
+ * rows, write results, and local edits can arrive in any order without
+ * showing an item twice. Writes are debounced (~500ms). Failed writes revert
+ * quietly; a small inline wisp shows save status.
  */
 export function useNotionStore(): WhiteboardStore {
   const result = useQuerySubscription(ITEMS_QUERY, { limit: 999 })
@@ -160,76 +201,10 @@ export function useNotionStore(): WhiteboardStore {
     metadata.type === "not_bound" ||
     metadata.type === "unavailable"
 
-  const [local, setLocal] = useState<BoardItem[] | null>(null)
   const [saveState, setSaveState] = useState<SaveState>("idle")
-
-  // localId -> real Notion page id ("" while a create is in flight).
-  const pageIds = useRef(new Map<string, string>())
-  // localId -> last state known to be persisted (for quiet reverts).
-  const baselines = useRef(new Map<string, BoardItem>())
-  // localId -> merged patch awaiting flush.
-  const pending = useRef(new Map<string, ItemPatch>())
-  // localId -> patches currently being written. Keep these overlaid when a
-  // live data-source snapshot arrives before the corresponding write result.
-  const activePatches = useRef(new Map<string, ItemPatch[]>())
-  // Locally-created items stay visible until they appear in a live snapshot.
-  const optimisticCreates = useRef(new Set<string>())
-  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>())
   const inFlight = useRef(0)
   const errorUntil = useRef(0)
   const idleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const pageCache = useRef(new Map<string, NotionPage>())
-  for (const { page } of rows) {
-    pageCache.current.set(page.target.pageId, page)
-  }
-  const localSeq = useRef(0)
-
-  // Reconcile each settled snapshot while preserving local creates and unconfirmed writes.
-  useEffect(() => {
-    if (queryStatus !== "success") return
-
-    const localIdByPageId = new Map<string, string>()
-    for (const [localId, pageId] of pageIds.current) {
-      if (pageId) localIdByPageId.set(pageId, localId)
-    }
-
-    const synced: BoardItem[] = []
-    const syncedIds = new Set<string>()
-    for (const row of rows) {
-      const remoteItem = rowToItem(row)
-      if (!remoteItem) continue
-
-      const localId = localIdByPageId.get(remoteItem.id) ?? remoteItem.id
-      const item = { ...remoteItem, id: localId }
-      baselines.current.set(localId, item)
-      pageIds.current.set(localId, remoteItem.id)
-      optimisticCreates.current.delete(localId)
-
-      for (const patch of activePatches.current.get(localId) ?? []) {
-        Object.assign(item, patch)
-      }
-      Object.assign(item, pending.current.get(localId))
-      synced.push(item)
-      syncedIds.add(localId)
-    }
-
-    setLocal((previous) => {
-      const localOnly = (previous ?? []).filter(
-        (item) =>
-          optimisticCreates.current.has(item.id) && !syncedIds.has(item.id)
-      )
-      return [...synced, ...localOnly].sort((a, b) => a.z - b.z)
-    })
-  }, [queryStatus, rows])
-
-  useEffect(() => {
-    const timerMap = timers.current
-    const idle = idleTimer
-    return () => {
-      for (const t of timerMap.values()) clearTimeout(t)
-      clearTimeout(idle.current)
-    }
-  }, [])
 
   const beginWrite = useCallback(() => {
     inFlight.current += 1
@@ -255,192 +230,43 @@ export function useNotionStore(): WhiteboardStore {
     }
   }, [])
 
-  /** Quietly restore the patched fields from the last persisted state. */
-  const revertPatch = useCallback((localId: string, patch: ItemPatch) => {
-    const base = baselines.current.get(localId)
-    if (!base) return
-    const keys = Object.keys(patch) as Array<keyof ItemPatch>
-    const overlays = [
-      ...(activePatches.current.get(localId) ?? []),
-      pending.current.get(localId),
-    ].filter((value): value is ItemPatch => value !== undefined)
-    setLocal((prev) =>
-      prev
-        ? prev.map((it) => {
-            if (it.id !== localId) return it
-            const restored: BoardItem = { ...it }
-            for (const key of keys) {
-              ;(restored as Record<string, unknown>)[key] = base[key]
-              for (const overlay of overlays) {
-                if (overlay[key] !== undefined) {
-                  ;(restored as Record<string, unknown>)[key] = overlay[key]
-                }
-              }
-            }
-            return restored
-          })
-        : prev
-    )
-  }, [])
-
-  const flush = useCallback(
-    (localId: string) => {
-      timers.current.delete(localId)
-      const pageId = pageIds.current.get(localId)
-      if (pageId === undefined) return // deleted before flush
-      if (pageId === "") {
-        // Create still in flight — retry shortly.
-        const t = setTimeout(() => flush(localId), WRITE_DEBOUNCE_MS)
-        timers.current.set(localId, t)
-        return
-      }
-      const patch = pending.current.get(localId)
-      if (!patch) return
-      pending.current.delete(localId)
-
-      const page = pageCache.current.get(pageId)
-      if (!page) return
-      const properties = patchToProperties(patch)
-
-      const active = activePatches.current.get(localId) ?? []
-      activePatches.current.set(localId, [...active, patch])
-      const clearActivePatch = () => {
-        const remaining = (activePatches.current.get(localId) ?? []).filter(
-          (candidate) => candidate !== patch
-        )
-        if (remaining.length > 0) {
-          activePatches.current.set(localId, remaining)
-        } else {
-          activePatches.current.delete(localId)
-        }
-      }
-
-      beginWrite()
-      void page
-        .updateByKey({ properties })
-        .then((result) => {
-          clearActivePatch()
-          if (result.status === "success") {
-            const base = baselines.current.get(localId)
-            if (base) baselines.current.set(localId, { ...base, ...patch })
-            endWrite(true)
-          } else {
-            console.warn("whiteboard: update failed", result.error)
-            revertPatch(localId, patch)
-            endWrite(false)
-          }
-        })
-        .catch(() => {
-          clearActivePatch()
-          revertPatch(localId, patch)
-          endWrite(false)
-        })
-    },
-    [beginWrite, endWrite, revertPatch]
+  const [sync] = useState(
+    () =>
+      new ItemSync(NOTION_HOST, {
+        onWriteStart: beginWrite,
+        onWriteEnd: endWrite,
+      })
   )
+  const local = useSyncExternalStore(sync.subscribe, sync.getItems)
+
+  useEffect(() => {
+    if (queryStatus !== "success") return
+    sync.applySnapshot(
+      rows.flatMap((row): SyncRow<NotionPage>[] => {
+        const item = rowToItem(row)
+        return item ? [{ item, page: row.page }] : []
+      })
+    )
+  }, [sync, queryStatus, rows])
+
+  useEffect(() => {
+    const idle = idleTimer
+    return () => {
+      sync.dispose()
+      clearTimeout(idle.current)
+    }
+  }, [sync])
 
   const createItem = useCallback(
-    (item: Omit<BoardItem, "id">): string => {
-      const localId = `local-${++localSeq.current}`
-      const withTitle = { ...item, title: item.title || autoLabel(item.type) }
-      optimisticCreates.current.add(localId)
-      setLocal((prev) => [...(prev ?? []), { ...withTitle, id: localId }])
-      pageIds.current.set(localId, "")
-
-      const removeOptimistic = () => {
-        optimisticCreates.current.delete(localId)
-        pageIds.current.delete(localId)
-        pending.current.delete(localId)
-        const t = timers.current.get(localId)
-        if (t) clearTimeout(t)
-        timers.current.delete(localId)
-        setLocal((prev) =>
-          prev ? prev.filter((it) => it.id !== localId) : prev
-        )
-      }
-
-      beginWrite()
-      void createPage({
-        parent: ITEMS_SOURCE,
-        properties: patchToProperties(withTitle),
-      })
-        .then((result) => {
-          if (result.status === "success") {
-            if (pageIds.current.has(localId)) {
-              const pageId = result.page.target.pageId
-              pageIds.current.set(localId, pageId)
-              pageCache.current.set(pageId, result.page)
-              baselines.current.set(localId, { ...withTitle, id: localId })
-            } else {
-              // Item was deleted while the create was in flight.
-              void result.page.archive()
-            }
-            endWrite(true)
-          } else {
-            console.warn("whiteboard: create failed", result.error)
-            removeOptimistic()
-            endWrite(false)
-          }
-        })
-        .catch(() => {
-          removeOptimistic()
-          endWrite(false)
-        })
-      return localId
-    },
-    [beginWrite, endWrite]
+    (item: Omit<BoardItem, "id">): string =>
+      sync.create({ ...item, title: item.title || autoLabel(item.type) }),
+    [sync]
   )
-
   const updateItem = useCallback(
-    (id: string, patch: ItemPatch) => {
-      setLocal((prev) =>
-        prev
-          ? prev.map((it) => (it.id === id ? { ...it, ...patch } : it))
-          : prev
-      )
-      pending.current.set(id, { ...pending.current.get(id), ...patch })
-      const existing = timers.current.get(id)
-      if (existing) clearTimeout(existing)
-      timers.current.set(
-        id,
-        setTimeout(() => flush(id), WRITE_DEBOUNCE_MS)
-      )
-    },
-    [flush]
+    (id: string, patch: ItemPatch) => sync.update(id, patch),
+    [sync]
   )
-
-  const deleteItem = useCallback(
-    (id: string) => {
-      setLocal((prev) => (prev ? prev.filter((it) => it.id !== id) : prev))
-      const timer = timers.current.get(id)
-      if (timer) clearTimeout(timer)
-      timers.current.delete(id)
-      pending.current.delete(id)
-      activePatches.current.delete(id)
-      optimisticCreates.current.delete(id)
-      baselines.current.delete(id)
-      const pageId = pageIds.current.get(id)
-      pageIds.current.delete(id)
-      if (pageId) {
-        const page = pageCache.current.get(pageId)
-        if (!page) return
-        pageCache.current.delete(pageId)
-        beginWrite()
-        void page
-          .archive()
-          .then((result) => {
-            // A row already gone (deleted twice, or removed in Notion)
-            // is fine — local state is already reconciled. Stay quiet.
-            if (result.status !== "success") {
-              console.warn("whiteboard: delete failed", result.error)
-            }
-            endWrite(true)
-          })
-          .catch(() => endWrite(true))
-      }
-    },
-    [beginWrite, endWrite]
-  )
+  const deleteItem = useCallback((id: string) => sync.delete(id), [sync])
 
   return {
     items: local ?? [],
