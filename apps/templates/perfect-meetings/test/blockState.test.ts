@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import type { NotionDateInput } from "@notionhq/custom-blocks"
+import type { NotionDate } from "@notionhq/custom-blocks"
 import type { PageRow } from "../blocks/main_ui/meeting.js"
 import { pageRow } from "./pageFixtures.js"
 import {
@@ -392,7 +392,7 @@ describe("stuck research", () => {
 
 describe("runStartedMs", () => {
   it("falls back to the row's created time when Started is empty", () => {
-    const row = (started: NotionDateInput | null) =>
+    const row = (started: NotionDate | null) =>
       pageRow(
         "r",
         { Started: started },
