@@ -9,7 +9,8 @@
     "npm": ">=10.9.9"
   },
   "scripts": {
-    "start": "ts-node index.ts"
+    "start": "ts-node index.ts",
+    "test": "node --test"
   },
   "author": "Sid Verma",
   "license": "MIT",
