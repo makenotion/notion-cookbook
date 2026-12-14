@@ -22,6 +22,12 @@ const notion = new Client({
 
 const OPERATION_BATCH_SIZE = 10
 
+// A Notion page link at the end of a PR description. Accepts copy links from
+// app.notion.com/p/... and older notion.so links, with or without a query
+// string. Group 1 is the page ID.
+const NOTION_PAGE_LINK =
+  /https:\/\/(?:www\.)?(?:app\.notion\.com|notion\.so)\/\S*?([0-9a-f]{32})(?:[?#]\S*)?$/i
+
 /**
  * Status updates are opt-in. Environment variables are strings, so checking the
  * raw value would incorrectly treat "false" as enabled.
@@ -113,14 +119,9 @@ async function getGitHubPRsForRepository() {
         pr.body &&
         typeof pr.body === "string"
       ) {
-        notionPRLinkMatch = pr.body.match(
-          /https:\/\/www\.notion\.so\/([A-Za-z0-9]+(-[A-Za-z0-9]+)+)$/
-        )
+        notionPRLinkMatch = pr.body.trim().match(NOTION_PAGE_LINK)
         if (notionPRLinkMatch && "state" in pr && pr.state == "closed") {
-          const page_id = notionPRLinkMatch[0]
-            .split("-")
-            .pop()
-            .replaceAll("-", "")
+          const page_id = notionPRLinkMatch[1]
 
           let status = ""
           let content = ""
