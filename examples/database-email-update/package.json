@@ -2,6 +2,7 @@
   "name": "@notion-cookbook/database-email-update",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Send an email with SendGrid when an update is made in Notion.",
   "main": "index.js",
   "engines": {

@@ -2,6 +2,7 @@
   "name": "@notion-cookbook/generate-random-data",
   "version": "1.0.1",
   "private": true,
+  "type": "module",
   "description": "Generate random data in a Notion Database.",
   "main": "index.js",
   "engines": {

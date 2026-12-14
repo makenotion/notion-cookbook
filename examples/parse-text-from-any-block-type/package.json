@@ -2,6 +2,7 @@
   "name": "@notion-cookbook/parse-text-from-any-block-type",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Retrieve blocks from a Notion page and parse text from any block type.",
   "main": "index.ts",
   "engines": {

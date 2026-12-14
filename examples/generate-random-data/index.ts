@@ -8,12 +8,12 @@ import {
   GetPagePropertyResponse,
 } from "@notionhq/client/build/src/api-endpoints"
 
-import * as _ from "lodash"
+import _ from "lodash"
 
 import { config } from "dotenv"
 config()
 
-import * as faker from "faker"
+import faker from "faker"
 
 const notion = new Client({
   auth: process.env["NOTION_KEY"],
