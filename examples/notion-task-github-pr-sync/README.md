@@ -27,12 +27,14 @@ must have a Status property with these options:
 Create a GitHub personal access token with read access to pull requests in the
 repository you want to inspect. Note the repository owner and name.
 
-For a PR to match a task, put the task's canonical Notion page URL at the end of
-the PR description, without query parameters. For example:
+For a PR to match a task, put the task's Notion link at the end of the PR
+description. Use **Copy link** on the task page. For example:
 
 ```text
-https://www.notion.so/Example-task-0123456789abcdef0123456789abcdef
+https://app.notion.com/p/acme/Example-task-0123456789abcdef0123456789abcdef?source=copy_link
 ```
+
+Older `https://www.notion.so/...` links also work.
 
 ### 3. Configure and run
 

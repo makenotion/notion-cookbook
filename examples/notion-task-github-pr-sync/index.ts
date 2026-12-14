@@ -12,6 +12,7 @@ import dotenv from "dotenv"
 import { Octokit } from "octokit"
 import _ from "lodash"
 import type { PaginatingEndpoints } from "@octokit/plugin-paginate-rest"
+import { findNotionTaskLink } from "./notionLink.mjs"
 
 dotenv.config()
 const octokit = new Octokit({ auth: process.env.GITHUB_KEY })
@@ -104,7 +105,6 @@ async function getGitHubPRsForRepository() {
       per_page: 100,
     }
   )
-  let notionPRLinkMatch: RegExpMatchArray | undefined
   for await (const { data } of iterator) {
     for (const pr of data) {
       if (
@@ -113,15 +113,8 @@ async function getGitHubPRsForRepository() {
         pr.body &&
         typeof pr.body === "string"
       ) {
-        notionPRLinkMatch = pr.body.match(
-          /https:\/\/www\.notion\.so\/([A-Za-z0-9]+(-[A-Za-z0-9]+)+)$/
-        )
-        if (notionPRLinkMatch && "state" in pr && pr.state == "closed") {
-          const page_id = notionPRLinkMatch[0]
-            .split("-")
-            .pop()
-            .replaceAll("-", "")
-
+        const taskLink = findNotionTaskLink(pr.body)
+        if (taskLink && "state" in pr && pr.state == "closed") {
           let status = ""
           let content = ""
           if (
@@ -137,9 +130,9 @@ async function getGitHubPRsForRepository() {
           }
 
           pullRequests.push({
-            task_link: notionPRLinkMatch[0],
+            task_link: taskLink.link,
             state: pr.state,
-            page_id: page_id,
+            page_id: taskLink.pageId,
             pr_link: pr.html_url,
             pr_status: status,
             comment_content: content,
