@@ -5,7 +5,7 @@ import {
   type DataSourceQueryOptions,
 } from "@notionhq/custom-blocks/data-sources"
 import { openPage } from "@notionhq/custom-blocks/navigation"
-import { createPage, type NotionPageData } from "@notionhq/custom-blocks/pages"
+import { createPage, NotionPage } from "@notionhq/custom-blocks/pages"
 import { NotionCustomBlock } from "@notionhq/custom-blocks/react"
 import "@notionhq/custom-blocks/nds.css"
 import "./shadcn.css"
@@ -21,6 +21,7 @@ import {
   splitEmails,
   text,
   type DayEvent,
+  type PageRow,
 } from "./meeting"
 import {
   MEETINGS_LIMIT,
@@ -37,7 +38,6 @@ import {
   reduceQuery,
   reduceSync,
   type QueryState,
-  type Snapshot,
   type SyncEvent,
   type SyncRequest,
 } from "./live"
@@ -72,7 +72,7 @@ type Mode = "next" | "day"
 /** Which view is showing; `selectedId` is a meeting opened from the day view. */
 type ViewState = { mode: Mode; selectedId: string | null }
 type Picked = {
-  row: NotionPageData
+  row: PageRow
   startMs: number
   endMs: number
   allDay: boolean
@@ -117,10 +117,7 @@ function useViewState(): [ViewState, (next: ViewState) => void] {
   return [state, update]
 }
 
-function byKey(
-  rows: readonly NotionPageData[],
-  key: string
-): Map<string, NotionPageData> {
+function byKey(rows: readonly PageRow[], key: string): Map<string, PageRow> {
   return new Map(
     rows.map((row) => [
       text(row.getPropertyByKey(key)).trim().toLowerCase(),
@@ -211,8 +208,8 @@ function MeetingCards({
 }: {
   meeting: Picked
   eyebrow: string
-  people: Map<string, NotionPageData>
-  companies: Map<string, NotionPageData>
+  people: Map<string, PageRow>
+  companies: Map<string, PageRow>
   peopleLoading: boolean
   now: number
 }) {
@@ -264,7 +261,11 @@ function MeetingCards({
           <Button
             type="button"
             className="dashboard-sync"
-            onClick={() => void openPage(row.pageKey, { mode: "center_peek" })}
+            onClick={() =>
+              void openPage(NotionPage.fromId(row.pageId), {
+                mode: "center_peek",
+              })
+            }
           >
             Open prep
           </Button>
@@ -303,7 +304,7 @@ function MeetingCards({
             <h3 className="section">People</h3>
             <ul className="profiles-grid">
               {attendees.map((person) => (
-                <PersonCard key={person.pageKey} person={person} now={now} />
+                <PersonCard key={person.pageId} person={person} now={now} />
               ))}
             </ul>
           </section>
@@ -326,7 +327,7 @@ function DayView({
   now,
   onSelect,
 }: {
-  meetings: readonly NotionPageData[]
+  meetings: readonly PageRow[]
   highlightId: string | null
   now: number
   onSelect: (id: string) => void
@@ -338,7 +339,7 @@ function DayView({
   const scroller = React.useRef<HTMLDivElement>(null)
 
   // Open scrolled to an hour before the highlighted meeting, or before now.
-  const highlighted = timed.find((event) => event.row.pageKey === highlightId)
+  const highlighted = timed.find((event) => event.row.pageId === highlightId)
   const anchorMs = highlighted?.topMs ?? now
   React.useEffect(() => {
     if (scroller.current)
@@ -346,10 +347,10 @@ function DayView({
     // Only on mount and when the day changes.
   }, [day.startMs])
 
-  const className = (event: { row: NotionPageData; endMs: number }) =>
+  const className = (event: { row: PageRow; endMs: number }) =>
     [
       "event",
-      event.row.pageKey === highlightId && "event-highlight",
+      event.row.pageId === highlightId && "event-highlight",
       event.endMs <= now && "event-past",
     ]
       .filter(Boolean)
@@ -375,10 +376,10 @@ function DayView({
           <div className="all-day-events">
             {allDay.map((event) => (
               <button
-                key={event.row.pageKey}
+                key={event.row.pageId}
                 type="button"
                 className={className(event)}
-                onClick={() => onSelect(event.row.pageKey)}
+                onClick={() => onSelect(event.row.pageId)}
               >
                 <span className="event-title">
                   {text(event.row.getPropertyByKey("Title")) ||
@@ -400,14 +401,14 @@ function DayView({
             </div>
           ))}
           <div className="events" data-theme="blue">
-            {timed.map((event: DayEvent<NotionPageData>) => {
+            {timed.map((event: DayEvent<PageRow>) => {
               const height = px(event.bottomMs) - px(event.topMs)
               const title =
                 text(event.row.getPropertyByKey("Title")) || "Untitled meeting"
               const time = `${formatTime(event.startMs)} – ${formatTime(event.endMs)}`
               return (
                 <button
-                  key={event.row.pageKey}
+                  key={event.row.pageId}
                   type="button"
                   className={`${className(event)}${height < 40 ? " event-compact" : ""}`}
                   title={`${title}, ${time}`}
@@ -417,7 +418,7 @@ function DayView({
                     left: `${(event.column / event.columns) * 100}%`,
                     width: `calc(${100 / event.columns}% - 4px)`,
                   }}
-                  onClick={() => onSelect(event.row.pageKey)}
+                  onClick={() => onSelect(event.row.pageId)}
                 >
                   <span className="event-title">{title}</span>
                   <span className="event-time">
@@ -511,7 +512,7 @@ function useSyncRequest(latestRunId: string | null): {
     apply({ type: "click", now, latestRunId: latest.current })
     const failed = (message: string) => apply({ type: "failed", message })
     void createPage({
-      parent: { type: "data_source_key", dataSourceKey: "runs" },
+      parent: NotionDataSource.fromKey("runs"),
       properties: {
         Name: {
           type: "title",
@@ -524,8 +525,7 @@ function useSyncRequest(latestRunId: string | null): {
           date: { start: new Date(now).toISOString() },
         },
       },
-    })
-    .then(
+    }).then(
       (result) => {
         if (result.status === "error") failed(result.error.message)
       },
@@ -551,38 +551,37 @@ function useLiveQuery(
   options: DataSourceQueryOptions | undefined,
   limit: number,
   attempt: number
-): QueryState<NotionPageData> {
+): QueryState<PageRow> {
   const [state, dispatch] = React.useReducer(
-    reduceQuery<NotionPageData>,
+    reduceQuery<PageRow>,
     undefined,
-    () => initialQuery<NotionPageData>()
+    () => initialQuery<PageRow>()
   )
-  React.useEffect(() => {
-    dispatch({ type: "resubscribe" })
-    let last: Snapshot<NotionPageData> = { items: [], isLoading: false }
-    const unsubscribe = NotionDataSource.fromKey(key)
-      .createQuery(options)
-      .subscribe({
-        limit,
-        onSnapshot: ({ items, isLoading, hasMore, error }) => {
-          last = {
-            items: items.map(({ data }) => data),
-            isLoading,
-            hasMore,
-            error,
-          }
-          dispatch({ type: "snapshot", snapshot: last })
-        },
-      })
-    const timer = window.setTimeout(
-      () => dispatch({ type: "timeout", snapshot: last }),
-      10_000
-    )
-    return () => {
-      window.clearTimeout(timer)
-      unsubscribe()
-    }
-  }, [key, options, limit, attempt])
+  React.useEffect(
+    () =>
+      NotionDataSource.fromKey(key)
+        .createQuery(options)
+        .subscribe({
+          limit,
+          onSnapshot(snapshot) {
+            if (snapshot.status !== "success") {
+              dispatch(snapshot)
+              return
+            }
+            dispatch({
+              status: "success",
+              items: snapshot.items.map(({ page, data }) => ({
+                pageId: page.target.pageId,
+                createdTime: data.createdTime,
+                lastEditedTime: data.lastEditedTime,
+                getPropertyByKey: data.getPropertyByKey,
+              })),
+              hasMore: snapshot.hasMore,
+            })
+          },
+        }),
+    [key, options, limit, attempt]
+  )
   return state
 }
 
@@ -730,14 +729,14 @@ function MeetingsBlock() {
     content = emptyState
   } else if (view.mode === "day") {
     const selected = view.selectedId
-      ? meetings.find((row) => row.pageKey === view.selectedId)
+      ? meetings.find((row) => row.pageId === view.selectedId)
       : undefined
     const range = selected && dateRange(selected.getPropertyByKey("When"))
     content =
       selected && range ? (
         cards(
           { row: selected, ...range },
-          selected.pageKey === picked?.row.pageKey
+          selected.pageId === picked?.row.pageId
             ? relative(range.startMs, range.endMs, now) || "Next meeting"
             : "Meeting"
         )
@@ -746,7 +745,7 @@ function MeetingsBlock() {
       ) : (
         <DayView
           meetings={meetings}
-          highlightId={picked?.row.pageKey ?? null}
+          highlightId={picked?.row.pageId ?? null}
           now={now}
           onSelect={(id) => setView({ mode: "day", selectedId: id })}
         />

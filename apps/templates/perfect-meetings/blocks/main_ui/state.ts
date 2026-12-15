@@ -232,7 +232,7 @@ export function researchProgress(
   let done = 0
   let total = 0
   let stalled = 0
-  const unique = new Map(rows.map((row) => [row.pageKey, row]))
+  const unique = new Map(rows.map((row) => [row.pageId, row]))
   for (const row of unique.values()) {
     if (text(row.getPropertyByKey("Status")) === "Cancelled") continue
     if (splitEmails(text(row.getPropertyByKey("Attendee emails"))).length === 0)

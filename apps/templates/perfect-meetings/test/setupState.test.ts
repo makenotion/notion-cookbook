@@ -18,7 +18,6 @@ const researching = {
 const row = (status: string, properties: PageProperties = {}) =>
   pageRow(status, { "Research status": status, ...properties })
 const loaded = (items: PageRow[] = []): QueryState<PageRow> => ({
-  phase: "settled",
   loaded: true,
   hasData: true,
   items,
