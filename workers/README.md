@@ -2,15 +2,22 @@
 
 [Notion Workers](https://developers.notion.com/docs/workers) are server-side extensions deployed to Notion. Each direct child of [`templates/`](templates/) is an independently executable and deployable Worker. [`agents/`](agents/) holds the canonical agent files every template ships.
 
-There are 3 different type of Worker capabilties:
+Workers can provide several capabilities.
 
 - A **sync** imports external records into a managed Notion database on a
   schedule or on demand.
 - An **agent tool** lets a Notion Agent query context or execute a repeatable API workflow
   in one step.
 - A **webhook** handles events sent by another app to trigger workflows in Notion or other places.
+- A **custom block** displays an interactive interface on a Notion page.
 
 For self-hosted integrations built directly with the Notion API, see the [API examples](../examples/).
+
+## Custom blocks
+
+The [Sales CRM](templates/custom-blocks/sales-crm/) lets a team track deal
+stages, assign owners, and schedule follow-ups. [Try the local sample](templates/custom-blocks/sales-crm/GUIDE.md#try-the-sample-locally)
+with fictional deals and history.
 
 ## Syncs
 

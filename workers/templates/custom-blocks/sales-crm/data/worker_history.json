@@ -1,0 +1,2228 @@
+{
+  "type": "worker",
+  "name": "Deal history",
+  "icon": "🕒",
+  "schema": {
+    "stage": {
+      "name": "Stage",
+      "type": "title"
+    },
+    "deal": {
+      "name": "Deal",
+      "type": "relation",
+      "targetFile": "worker_deals.json"
+    },
+    "captured": {
+      "name": "Captured",
+      "type": "created_time"
+    },
+    "amount": {
+      "name": "Amount",
+      "type": "number"
+    },
+    "owner": {
+      "name": "Owner",
+      "type": "people"
+    },
+    "followUp": {
+      "name": "Follow-up",
+      "type": "date"
+    },
+    "hasNextStep": {
+      "name": "Has next step",
+      "type": "checkbox"
+    }
+  },
+  "rows": [
+    {
+      "id": "history-4-5",
+      "stage": "Lead",
+      "deal": [
+        {
+          "id": "deal-4",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-05T10:16:00Z",
+      "amount": 36000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-06"
+    },
+    {
+      "id": "history-7-5",
+      "stage": "Qualified",
+      "deal": [
+        {
+          "id": "deal-7",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-05T10:16:00Z",
+      "amount": 54000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-05"
+    },
+    {
+      "id": "history-9-5",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-9",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-05T10:16:00Z",
+      "amount": 42000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-07"
+    },
+    {
+      "id": "history-11-5",
+      "stage": "Negotiation",
+      "deal": [
+        {
+          "id": "deal-11",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-05T10:16:00Z",
+      "amount": 32000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-05"
+    },
+    {
+      "id": "history-12-5",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-12",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-05T10:16:00Z",
+      "amount": 9600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-11"
+    },
+    {
+      "id": "history-13-5",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-13",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-05T10:16:00Z",
+      "amount": 14000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-06"
+    },
+    {
+      "id": "history-10-7",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-10",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-07T10:16:00Z",
+      "amount": 28000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-08"
+    },
+    {
+      "id": "history-7-8",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-7",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-08T10:16:00Z",
+      "amount": 54000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-11"
+    },
+    {
+      "id": "history-4-9",
+      "stage": "Qualified",
+      "deal": [
+        {
+          "id": "deal-4",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-09T10:16:00Z",
+      "amount": 36000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-13"
+    },
+    {
+      "id": "history-6-9",
+      "stage": "Lead",
+      "deal": [
+        {
+          "id": "deal-6",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-09T10:16:00Z",
+      "amount": 22500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-09"
+    },
+    {
+      "id": "history-11-9",
+      "stage": "Negotiation",
+      "deal": [
+        {
+          "id": "deal-11",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-09T10:16:00Z",
+      "amount": 32000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-10"
+    },
+    {
+      "id": "history-9-10",
+      "stage": "Negotiation",
+      "deal": [
+        {
+          "id": "deal-9",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-10T10:16:00Z",
+      "amount": 42000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-12"
+    },
+    {
+      "id": "history-11-10",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-11",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-10T10:16:00Z",
+      "amount": 32000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true
+    },
+    {
+      "id": "history-3-11",
+      "stage": "Lead",
+      "deal": [
+        {
+          "id": "deal-3",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-11T10:16:00Z",
+      "amount": 19600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-12"
+    },
+    {
+      "id": "history-13-11",
+      "stage": "Negotiation",
+      "deal": [
+        {
+          "id": "deal-13",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-11T10:16:00Z",
+      "amount": 14000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-12"
+    },
+    {
+      "id": "history-10-12",
+      "stage": "Negotiation",
+      "deal": [
+        {
+          "id": "deal-10",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-12T10:16:00Z",
+      "amount": 28000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2027-01-05"
+    },
+    {
+      "id": "history-13-12",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-13",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-12T10:16:00Z",
+      "amount": 14000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true
+    },
+    {
+      "id": "history-5-13",
+      "stage": "Lead",
+      "deal": [
+        {
+          "id": "deal-5",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-13T10:16:00Z",
+      "amount": 18000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-14"
+    },
+    {
+      "id": "history-6-13",
+      "stage": "Qualified",
+      "deal": [
+        {
+          "id": "deal-6",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-13T10:16:00Z",
+      "amount": 22500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-23"
+    },
+    {
+      "id": "history-2-14",
+      "stage": "Lead",
+      "deal": [
+        {
+          "id": "deal-2",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-14T10:16:00Z",
+      "amount": 12000,
+      "owner": [],
+      "hasNextStep": true
+    },
+    {
+      "id": "history-3-14",
+      "stage": "Lead",
+      "deal": [
+        {
+          "id": "deal-3",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-14T10:16:00Z",
+      "amount": 19600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-22"
+    },
+    {
+      "id": "history-4-14",
+      "stage": "Qualified",
+      "deal": [
+        {
+          "id": "deal-4",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-14T10:16:00Z",
+      "amount": 36000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-16"
+    },
+    {
+      "id": "history-9-14",
+      "stage": "Negotiation",
+      "deal": [
+        {
+          "id": "deal-9",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-14T10:16:00Z",
+      "amount": 42000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-17"
+    },
+    {
+      "id": "history-12-14",
+      "stage": "Negotiation",
+      "deal": [
+        {
+          "id": "deal-12",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-14T10:16:00Z",
+      "amount": 9600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-15"
+    },
+    {
+      "id": "history-7-15",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-7",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-15T10:16:00Z",
+      "amount": 54000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-18"
+    },
+    {
+      "id": "history-12-15",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-12",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-15T10:16:00Z",
+      "amount": 9600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-1-16",
+      "stage": "Lead",
+      "deal": [
+        {
+          "id": "deal-1",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-16T10:16:00Z",
+      "amount": 8400,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-18"
+    },
+    {
+      "id": "history-5-16",
+      "stage": "Qualified",
+      "deal": [
+        {
+          "id": "deal-5",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-16T10:16:00Z",
+      "amount": 18000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-21"
+    },
+    {
+      "id": "history-8-16",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-8",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-16T10:16:00Z",
+      "amount": 9600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-16"
+    },
+    {
+      "id": "history-8-17",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-8",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-17T10:16:00Z",
+      "amount": 9600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-21"
+    },
+    {
+      "id": "history-14-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-14",
+          "table": "block"
+        }
+      ],
+      "captured": "2024-12-28T10:16:00Z",
+      "amount": 18500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-01-14"
+    },
+    {
+      "id": "history-14-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-14",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-01-14T10:16:00Z",
+      "amount": 18500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-15-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-15",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-01-19T10:16:00Z",
+      "amount": 42300,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-02-06"
+    },
+    {
+      "id": "history-15-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-15",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-02-06T10:16:00Z",
+      "amount": 42300,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-16-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-16",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-02-28T10:16:00Z",
+      "amount": 21000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-03-19"
+    },
+    {
+      "id": "history-16-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-16",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-03-19T10:16:00Z",
+      "amount": 21000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-17-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-17",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-03-13T10:16:00Z",
+      "amount": 15100,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-04-02"
+    },
+    {
+      "id": "history-17-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-17",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-04-02T10:16:00Z",
+      "amount": 15100,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-18-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-18",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-04-24T10:16:00Z",
+      "amount": 32800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-05-15"
+    },
+    {
+      "id": "history-18-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-18",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-05-15T10:16:00Z",
+      "amount": 32800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-19-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-19",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-06-05T10:16:00Z",
+      "amount": 19600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-06-27"
+    },
+    {
+      "id": "history-19-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-19",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-06-27T10:16:00Z",
+      "amount": 19600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-20-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-20",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-06-14T10:16:00Z",
+      "amount": 24000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-07-07"
+    },
+    {
+      "id": "history-20-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-20",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-07-07T10:16:00Z",
+      "amount": 24000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-21-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-21",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-07-26T10:16:00Z",
+      "amount": 18600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-08-19"
+    },
+    {
+      "id": "history-21-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-21",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-08-19T10:16:00Z",
+      "amount": 18600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-22-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-22",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-08-14T10:16:00Z",
+      "amount": 22000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-09-08"
+    },
+    {
+      "id": "history-22-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-22",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-09-08T10:16:00Z",
+      "amount": 22000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-23-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-23",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-09-26T10:16:00Z",
+      "amount": 72500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-10-22"
+    },
+    {
+      "id": "history-23-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-23",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-10-22T10:16:00Z",
+      "amount": 72500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-24-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-24",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-10-27T10:16:00Z",
+      "amount": 24000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-11-11"
+    },
+    {
+      "id": "history-24-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-24",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-11-11T10:16:00Z",
+      "amount": 24000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-25-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-25",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-11-26T10:16:00Z",
+      "amount": 44800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2025-12-12"
+    },
+    {
+      "id": "history-25-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-25",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-12-12T10:16:00Z",
+      "amount": 44800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-26-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-26",
+          "table": "block"
+        }
+      ],
+      "captured": "2025-12-21T10:16:00Z",
+      "amount": 24600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-01-07"
+    },
+    {
+      "id": "history-26-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-26",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-01-07T10:16:00Z",
+      "amount": 24600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-27-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-27",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-01-31T10:16:00Z",
+      "amount": 48000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-02-18"
+    },
+    {
+      "id": "history-27-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-27",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-02-18T10:16:00Z",
+      "amount": 48000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-28-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-28",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-02-23T10:16:00Z",
+      "amount": 21500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-03-14"
+    },
+    {
+      "id": "history-28-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-28",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-03-14T10:16:00Z",
+      "amount": 21500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-29-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-29",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-04-03T10:16:00Z",
+      "amount": 35000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-04-23"
+    },
+    {
+      "id": "history-29-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-29",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-04-23T10:16:00Z",
+      "amount": 35000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-30-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-30",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-04-15T10:16:00Z",
+      "amount": 13500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-05-06"
+    },
+    {
+      "id": "history-30-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-30",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-05-06T10:16:00Z",
+      "amount": 13500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-31-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-31",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-05-13T10:16:00Z",
+      "amount": 31000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-06-04"
+    },
+    {
+      "id": "history-31-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-31",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-06-04T10:16:00Z",
+      "amount": 31000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-32-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-32",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-06-14T10:16:00Z",
+      "amount": 22500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-07-07"
+    },
+    {
+      "id": "history-32-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-32",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-07-07T10:16:00Z",
+      "amount": 22500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-33-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-33",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-06-22T10:16:00Z",
+      "amount": 14000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-07-16"
+    },
+    {
+      "id": "history-33-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-33",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-07-16T10:16:00Z",
+      "amount": 14000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-34-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-34",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-07-03T10:16:00Z",
+      "amount": 42000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-07-28"
+    },
+    {
+      "id": "history-34-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-34",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-07-28T10:16:00Z",
+      "amount": 42000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-35-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-35",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-07-24T10:16:00Z",
+      "amount": 37000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-08-19"
+    },
+    {
+      "id": "history-35-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-35",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-08-19T10:16:00Z",
+      "amount": 37000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-36-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-36",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-08-25T10:16:00Z",
+      "amount": 20000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-09-09"
+    },
+    {
+      "id": "history-36-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-36",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-09-09T10:16:00Z",
+      "amount": 20000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-37-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-37",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-09-01T10:16:00Z",
+      "amount": 19600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-09-17"
+    },
+    {
+      "id": "history-37-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-37",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-09-17T10:16:00Z",
+      "amount": 19600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-38-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-38",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-09-20T10:16:00Z",
+      "amount": 38500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-10-07"
+    },
+    {
+      "id": "history-38-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-38",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-07T10:16:00Z",
+      "amount": 38500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-39-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-39",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-04T10:16:00Z",
+      "amount": 11200,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-10-22"
+    },
+    {
+      "id": "history-39-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-39",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-22T10:16:00Z",
+      "amount": 11200,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-40-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-40",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-10T10:16:00Z",
+      "amount": 12800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-10-29"
+    },
+    {
+      "id": "history-40-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-40",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-29T10:16:00Z",
+      "amount": 12800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-41-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-41",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-14T10:16:00Z",
+      "amount": 35100,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-11-03"
+    },
+    {
+      "id": "history-41-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-41",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-03T10:16:00Z",
+      "amount": 35100,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-42-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-42",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-15T10:16:00Z",
+      "amount": 17500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-11-05"
+    },
+    {
+      "id": "history-42-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-42",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-05T10:16:00Z",
+      "amount": 17500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-43-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-43",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-15T10:16:00Z",
+      "amount": 21100,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-11-06"
+    },
+    {
+      "id": "history-43-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-43",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-06T10:16:00Z",
+      "amount": 21100,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-44-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-44",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-19T10:16:00Z",
+      "amount": 26000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-11-11"
+    },
+    {
+      "id": "history-44-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-44",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-11T10:16:00Z",
+      "amount": 26000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-45-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-45",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-19T10:16:00Z",
+      "amount": 15800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-11-12"
+    },
+    {
+      "id": "history-45-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-45",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-12T10:16:00Z",
+      "amount": 15800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-46-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-46",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-22T10:16:00Z",
+      "amount": 18600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-11-16"
+    },
+    {
+      "id": "history-46-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-46",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-16T10:16:00Z",
+      "amount": 18600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-47-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-47",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-10-29T10:16:00Z",
+      "amount": 25000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-11-24"
+    },
+    {
+      "id": "history-47-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-47",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-24T10:16:00Z",
+      "amount": 25000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-48-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-48",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-17T10:16:00Z",
+      "amount": 16600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-02"
+    },
+    {
+      "id": "history-48-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-48",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-02T10:16:00Z",
+      "amount": 16600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-49-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-49",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-18T10:16:00Z",
+      "amount": 11200,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-04"
+    },
+    {
+      "id": "history-49-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-49",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-04T10:16:00Z",
+      "amount": 11200,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-50-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-50",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-21T10:16:00Z",
+      "amount": 14500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-08"
+    },
+    {
+      "id": "history-50-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-50",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-08T10:16:00Z",
+      "amount": 14500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-51-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-51",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-21T10:16:00Z",
+      "amount": 18500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-09"
+    },
+    {
+      "id": "history-51-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-51",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-09T10:16:00Z",
+      "amount": 18500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-52-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-52",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-27T10:16:00Z",
+      "amount": 21000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-16"
+    },
+    {
+      "id": "history-52-close",
+      "stage": "Lost",
+      "deal": [
+        {
+          "id": "deal-52",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-16T10:16:00Z",
+      "amount": 21000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-53-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-53",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-27T10:16:00Z",
+      "amount": 24200,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-17"
+    },
+    {
+      "id": "history-53-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-53",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-17T10:16:00Z",
+      "amount": 24200,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "hasNextStep": false
+    },
+    {
+      "id": "history-54-start",
+      "stage": "Proposal",
+      "deal": [
+        {
+          "id": "deal-54",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-11-27T10:16:00Z",
+      "amount": 15800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": true,
+      "followUp": "2026-12-18"
+    },
+    {
+      "id": "history-54-close",
+      "stage": "Won",
+      "deal": [
+        {
+          "id": "deal-54",
+          "table": "block"
+        }
+      ],
+      "captured": "2026-12-18T10:16:00Z",
+      "amount": 15800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "hasNextStep": false
+    }
+  ]
+}
