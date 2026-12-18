@@ -236,7 +236,7 @@
     {
       "id": "org-chart",
       "title": "Org chart custom block",
-      "summary": "Render a tree org chart inside a Notion page from a People database with Person and Reports to properties.",
+      "summary": "Render a tree org chart from a People database, with an illustrated example chart before people are added.",
       "path": "workers/templates/custom-blocks/org-chart",
       "kind": "worker-custom-block",
       "status": "ready",

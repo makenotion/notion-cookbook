@@ -1158,7 +1158,7 @@ const OrgCard = memo(function OrgCard({
 });
 
 // ---------------------------------------------------------------------------
-// States: skeleton loading + unbound setup.
+// States: skeleton loading + setup and empty previews.
 
 function SkeletonTree(): ReactNode {
 	const w = CARD_W * 2 + 24;
@@ -1195,35 +1195,25 @@ function SkeletonTree(): ReactNode {
 	);
 }
 
-function SetupState(): ReactNode {
+function SetupState({ status }: { status: "unbound" | "empty" }): ReactNode {
 	return (
 		<div className="oc-setup-wrap">
 			<div className="oc-setup-sample" aria-hidden="true">
 				<ChartCanvas people={SAMPLE_PEOPLE} interactive={false} />
 			</div>
+			<div className="oc-setup-label">Example org chart</div>
 			<div className="oc-setup-overlay">
 				<div className="oc-setup-card" role="status">
-					<div className="oc-setup-title">Set up your org chart</div>
+					<div className="oc-setup-title">
+						{status === "empty" ? "No people yet" : "Set up your org chart"}
+					</div>
 					<p className="oc-setup-body">
-						Map a People database with Name, Role, and two Person properties.
-						Select the workspace member in Person and their manager in Reports to.
+						{status === "empty"
+							? "Add people to the mapped database to build your org chart"
+							: "Map a People database with Name, Role, and two Person properties. Select the workspace member in Person and their manager in Reports to."}
 					</p>
 				</div>
 			</div>
-		</div>
-	);
-}
-
-function EmptyState(): ReactNode {
-	return (
-		<div className="oc-empty-wrap" role="status">
-			<div className="oc-empty-mark" aria-hidden="true">
-				0
-			</div>
-			<div className="oc-empty-title">No people yet</div>
-			<p className="oc-empty-body">
-				Add people to the mapped database to build your org chart.
-			</p>
 		</div>
 	);
 }
@@ -1241,11 +1231,9 @@ export function OrgChart({
 		<div className="nds oc-root" data-display-mode={theme}>
 			{data.status === "loading" ? (
 				<SkeletonTree />
-				) : data.status === "unbound" ? (
-					<SetupState />
-				) : data.status === "empty" ? (
-					<EmptyState />
-				) : (
+			) : data.status === "unbound" || data.status === "empty" ? (
+				<SetupState status={data.status} />
+			) : (
 				<ChartCanvas people={data.people} interactive />
 			)}
 		</div>

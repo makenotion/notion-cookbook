@@ -1,3 +1,8 @@
+import jamesAvatar from "./assets/avatar-james.png"
+import camilleAvatar from "./assets/avatar-camille.png"
+import hanaAvatar from "./assets/avatar-hana.png"
+import lucasAvatar from "./assets/avatar-lucas.png"
+import jingAvatar from "./assets/avatar-jing.png"
 import type { Person } from "./types"
 
 /** ~12 people, 3 levels: a Design org plus a small Research root. */
@@ -85,30 +90,35 @@ export const MOCK_PEOPLE: Person[] = [
 export const SAMPLE_PEOPLE: Person[] = [
   {
     id: "sample-riley",
+    icon: { type: "url", url: jamesAvatar },
     name: "Riley Morgan",
     role: "Head of Product",
     managerIds: [],
   },
   {
     id: "sample-ana",
+    icon: { type: "url", url: camilleAvatar },
     name: "Ana Souza",
     role: "Product Manager",
     managerIds: ["sample-riley"],
   },
   {
     id: "sample-ben",
+    icon: { type: "url", url: hanaAvatar },
     name: "Ben Ito",
     role: "Product Manager",
     managerIds: ["sample-riley"],
   },
   {
     id: "sample-chloe",
+    icon: { type: "url", url: jingAvatar },
     name: "Chloe Dubois",
     role: "Engineer",
     managerIds: ["sample-ana"],
   },
   {
     id: "sample-dev",
+    icon: { type: "url", url: lucasAvatar },
     name: "Dev Patel",
     role: "Engineer",
     managerIds: ["sample-ana"],
