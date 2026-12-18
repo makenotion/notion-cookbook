@@ -1,0 +1,898 @@
+{
+  "type": "worker",
+  "name": "Deals",
+  "icon": "🤝",
+  "schema": {
+    "name": {
+      "name": "Deal",
+      "type": "title"
+    },
+    "stage": {
+      "name": "Stage",
+      "type": "select",
+      "options": [
+        {
+          "id": "lead",
+          "name": "Lead"
+        },
+        {
+          "id": "qualified",
+          "name": "Qualified"
+        },
+        {
+          "id": "proposal",
+          "name": "Proposal"
+        },
+        {
+          "id": "negotiation",
+          "name": "Negotiation"
+        },
+        {
+          "id": "won",
+          "name": "Won"
+        },
+        {
+          "id": "lost",
+          "name": "Lost"
+        }
+      ]
+    },
+    "amount": {
+      "name": "Amount",
+      "type": "number"
+    },
+    "owner": {
+      "name": "Owner",
+      "type": "people"
+    },
+    "contact": {
+      "name": "Contact",
+      "type": "rich_text"
+    },
+    "email": {
+      "name": "Email",
+      "type": "email"
+    },
+    "nextStep": {
+      "name": "Next step",
+      "type": "rich_text"
+    },
+    "followUp": {
+      "name": "Follow-up",
+      "type": "date"
+    },
+    "created": {
+      "name": "Created time",
+      "type": "created_time"
+    }
+  },
+  "rows": [
+    {
+      "id": "deal-1",
+      "name": "Studio Forma",
+      "stage": "Lead",
+      "amount": 8400,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Lena Patel",
+      "email": "lena@studio.example",
+      "nextStep": "Confirm team size",
+      "followUp": "2026-12-18",
+      "created": "2026-12-16T10:15:00Z"
+    },
+    {
+      "id": "deal-2",
+      "name": "Coastline",
+      "stage": "Lead",
+      "amount": 12000,
+      "owner": [],
+      "contact": "Miles Green",
+      "email": "miles@coastline.example",
+      "nextStep": "Send intro email",
+      "created": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "deal-3",
+      "name": "Northwind",
+      "stage": "Lead",
+      "amount": 19600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Jamie Lee",
+      "email": "jamie@northwind.example",
+      "nextStep": "Book discovery call",
+      "followUp": "2026-12-22",
+      "created": "2026-12-11T10:15:00Z"
+    },
+    {
+      "id": "deal-4",
+      "name": "Fieldwork",
+      "stage": "Qualified",
+      "amount": 36000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Elena Chen",
+      "email": "elena@fieldwork.example",
+      "nextStep": "Walk through the pilot",
+      "followUp": "2026-12-16",
+      "created": "2026-12-05T10:15:00Z"
+    },
+    {
+      "id": "deal-5",
+      "name": "Orbit Labs",
+      "stage": "Qualified",
+      "amount": 18000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Kira Singh",
+      "email": "kira@orbit.example",
+      "nextStep": "Share security overview",
+      "followUp": "2026-12-21",
+      "created": "2026-12-13T10:15:00Z"
+    },
+    {
+      "id": "deal-6",
+      "name": "Daybreak",
+      "stage": "Qualified",
+      "amount": 22500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Riley Allen",
+      "email": "riley@daybreak.example",
+      "nextStep": "Meet procurement lead",
+      "followUp": "2026-12-23",
+      "created": "2026-12-09T10:15:00Z"
+    },
+    {
+      "id": "deal-7",
+      "name": "Meridian",
+      "stage": "Proposal",
+      "amount": 54000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Mina Ortiz",
+      "email": "mina@meridian.example",
+      "nextStep": "Review annual pricing",
+      "followUp": "2026-12-18",
+      "created": "2026-12-05T10:15:00Z"
+    },
+    {
+      "id": "deal-8",
+      "name": "Goodwell",
+      "stage": "Proposal",
+      "amount": 9600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Ben Jones",
+      "email": "ben@goodwell.example",
+      "nextStep": "Send revised quote",
+      "followUp": "2026-12-21",
+      "created": "2026-12-16T10:15:00Z"
+    },
+    {
+      "id": "deal-9",
+      "name": "Forma Health",
+      "stage": "Negotiation",
+      "amount": 42000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Will Ross",
+      "email": "will@forma.example",
+      "nextStep": "Confirm legal sign-off",
+      "followUp": "2026-12-17",
+      "created": "2026-12-05T10:15:00Z"
+    },
+    {
+      "id": "deal-10",
+      "name": "Juniper",
+      "stage": "Negotiation",
+      "amount": 28000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "June Park",
+      "email": "june@juniper.example",
+      "nextStep": "Confirm rollout date",
+      "followUp": "2027-01-05",
+      "created": "2026-12-07T10:15:00Z"
+    },
+    {
+      "id": "deal-11",
+      "name": "Redwood",
+      "stage": "Won",
+      "amount": 32000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Grace Li",
+      "email": "grace@redwood.example",
+      "nextStep": "Handoff to customer success",
+      "created": "2026-12-05T10:15:00Z"
+    },
+    {
+      "id": "deal-12",
+      "name": "Kite Studio",
+      "stage": "Won",
+      "amount": 9600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Nina Diaz",
+      "email": "nina@kite.example",
+      "nextStep": "",
+      "created": "2026-12-05T10:15:00Z"
+    },
+    {
+      "id": "deal-13",
+      "name": "Brook & Co",
+      "stage": "Lost",
+      "amount": 14000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Ash Taylor",
+      "email": "ash@brook.example",
+      "nextStep": "Revisit next budget cycle",
+      "created": "2026-12-05T10:15:00Z"
+    },
+    {
+      "id": "deal-14",
+      "name": "Willow Lane",
+      "stage": "Won",
+      "amount": 18500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Mara Seth",
+      "email": "mara@willowlane.example",
+      "created": "2024-12-28T10:15:00Z"
+    },
+    {
+      "id": "deal-15",
+      "name": "Lark Supply",
+      "stage": "Won",
+      "amount": 42300,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Zane Kim",
+      "email": "zane@larksupply.example",
+      "created": "2025-01-19T10:15:00Z"
+    },
+    {
+      "id": "deal-16",
+      "name": "Cloud Atlas",
+      "stage": "Lost",
+      "amount": 21000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Lin Yan",
+      "email": "lin@cloudatlas.example",
+      "created": "2025-02-28T10:15:00Z"
+    },
+    {
+      "id": "deal-17",
+      "name": "Plainview",
+      "stage": "Won",
+      "amount": 15100,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Ren Ortiz",
+      "email": "ren@plainview.example",
+      "created": "2025-03-13T10:15:00Z"
+    },
+    {
+      "id": "deal-18",
+      "name": "Canary Works",
+      "stage": "Won",
+      "amount": 32800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Sonja Li",
+      "email": "sonja@canaryworks.example",
+      "created": "2025-04-24T10:15:00Z"
+    },
+    {
+      "id": "deal-19",
+      "name": "Halcyon",
+      "stage": "Lost",
+      "amount": 19600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Alex West",
+      "email": "alex@halcyon.example",
+      "created": "2025-06-05T10:15:00Z"
+    },
+    {
+      "id": "deal-20",
+      "name": "Canyon House",
+      "stage": "Won",
+      "amount": 24000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Ken Weber",
+      "email": "ken@canyonhouse.example",
+      "created": "2025-06-14T10:15:00Z"
+    },
+    {
+      "id": "deal-21",
+      "name": "Paragon",
+      "stage": "Won",
+      "amount": 18600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Noor Katz",
+      "email": "noor@paragon.example",
+      "created": "2025-07-26T10:15:00Z"
+    },
+    {
+      "id": "deal-22",
+      "name": "Finlay",
+      "stage": "Lost",
+      "amount": 22000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Evan Ho",
+      "email": "evan@finlay.example",
+      "created": "2025-08-14T10:15:00Z"
+    },
+    {
+      "id": "deal-23",
+      "name": "Cloverbay",
+      "stage": "Won",
+      "amount": 72500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Inez Chen",
+      "email": "inez@cloverbay.example",
+      "created": "2025-09-26T10:15:00Z"
+    },
+    {
+      "id": "deal-24",
+      "name": "Cinder Studio",
+      "stage": "Won",
+      "amount": 24000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Emi Zhao",
+      "email": "emi@cinderstudio.example",
+      "created": "2025-10-27T10:15:00Z"
+    },
+    {
+      "id": "deal-25",
+      "name": "Archway",
+      "stage": "Won",
+      "amount": 44800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Mark Ash",
+      "email": "mark@archway.example",
+      "created": "2025-11-26T10:15:00Z"
+    },
+    {
+      "id": "deal-26",
+      "name": "Marsh & Finch",
+      "stage": "Won",
+      "amount": 24600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Theo Lin",
+      "email": "theo@marshfinch.example",
+      "created": "2025-12-21T10:15:00Z"
+    },
+    {
+      "id": "deal-27",
+      "name": "Beacon Group",
+      "stage": "Won",
+      "amount": 48000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Josie Ames",
+      "email": "josie@beacongroup.example",
+      "created": "2026-01-31T10:15:00Z"
+    },
+    {
+      "id": "deal-28",
+      "name": "Everglade",
+      "stage": "Lost",
+      "amount": 21500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Chris Park",
+      "email": "chris@everglade.example",
+      "created": "2026-02-23T10:15:00Z"
+    },
+    {
+      "id": "deal-29",
+      "name": "Stillwater",
+      "stage": "Won",
+      "amount": 35000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Kaya Gray",
+      "email": "kaya@stillwater.example",
+      "created": "2026-04-03T10:15:00Z"
+    },
+    {
+      "id": "deal-30",
+      "name": "Crescent",
+      "stage": "Won",
+      "amount": 13500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Jose Silva",
+      "email": "jose@crescent.example",
+      "created": "2026-04-15T10:15:00Z"
+    },
+    {
+      "id": "deal-31",
+      "name": "Hearthstone",
+      "stage": "Won",
+      "amount": 31000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Nola Fox",
+      "email": "nola@hearthstone.example",
+      "created": "2026-05-13T10:15:00Z"
+    },
+    {
+      "id": "deal-32",
+      "name": "Clay Labs",
+      "stage": "Won",
+      "amount": 22500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Hal Barton",
+      "email": "hal@claylabs.example",
+      "created": "2026-06-14T10:15:00Z"
+    },
+    {
+      "id": "deal-33",
+      "name": "Mintleaf",
+      "stage": "Lost",
+      "amount": 14000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Alma Wood",
+      "email": "alma@mintleaf.example",
+      "created": "2026-06-22T10:15:00Z"
+    },
+    {
+      "id": "deal-34",
+      "name": "Atrium",
+      "stage": "Won",
+      "amount": 42000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Gray Wang",
+      "email": "gray@atrium.example",
+      "created": "2026-07-03T10:15:00Z"
+    },
+    {
+      "id": "deal-35",
+      "name": "Spruce",
+      "stage": "Won",
+      "amount": 37000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Mai Ono",
+      "email": "mai@spruce.example",
+      "created": "2026-07-24T10:15:00Z"
+    },
+    {
+      "id": "deal-36",
+      "name": "Eightfold",
+      "stage": "Lost",
+      "amount": 20000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Nina King",
+      "email": "nina@eightfold.example",
+      "created": "2026-08-25T10:15:00Z"
+    },
+    {
+      "id": "deal-37",
+      "name": "Arlen Design",
+      "stage": "Won",
+      "amount": 19600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Lou Yang",
+      "email": "lou@arlendesign.example",
+      "created": "2026-09-01T10:15:00Z"
+    },
+    {
+      "id": "deal-38",
+      "name": "Oakline",
+      "stage": "Won",
+      "amount": 38500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Laura Hu",
+      "email": "laura@oakline.example",
+      "created": "2026-09-20T10:15:00Z"
+    },
+    {
+      "id": "deal-39",
+      "name": "Pepper & Pine",
+      "stage": "Lost",
+      "amount": 11200,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Bea Shen",
+      "email": "bea@pepperpine.example",
+      "created": "2026-10-04T10:15:00Z"
+    },
+    {
+      "id": "deal-40",
+      "name": "Bridgeworks",
+      "stage": "Won",
+      "amount": 12800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Hugo Bell",
+      "email": "hugo@bridgeworks.example",
+      "created": "2026-10-10T10:15:00Z"
+    },
+    {
+      "id": "deal-41",
+      "name": "Copilot Health",
+      "stage": "Won",
+      "amount": 35100,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Kim Rao",
+      "email": "kim@copilothealth.example",
+      "created": "2026-10-14T10:15:00Z"
+    },
+    {
+      "id": "deal-42",
+      "name": "Foundry",
+      "stage": "Lost",
+      "amount": 17500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Mona Tan",
+      "email": "mona@foundry.example",
+      "created": "2026-10-15T10:15:00Z"
+    },
+    {
+      "id": "deal-43",
+      "name": "Rosetta",
+      "stage": "Won",
+      "amount": 21100,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Noah Peck",
+      "email": "noah@rosetta.example",
+      "created": "2026-10-15T10:15:00Z"
+    },
+    {
+      "id": "deal-44",
+      "name": "Turnstone",
+      "stage": "Lost",
+      "amount": 26000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Alix Burke",
+      "email": "alix@turnstone.example",
+      "created": "2026-10-19T10:15:00Z"
+    },
+    {
+      "id": "deal-45",
+      "name": "Linden",
+      "stage": "Won",
+      "amount": 15800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Jane Reed",
+      "email": "jane@linden.example",
+      "created": "2026-10-19T10:15:00Z"
+    },
+    {
+      "id": "deal-46",
+      "name": "Studio Noon",
+      "stage": "Won",
+      "amount": 18600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Amy Green",
+      "email": "amy@studionoon.example",
+      "created": "2026-10-22T10:15:00Z"
+    },
+    {
+      "id": "deal-47",
+      "name": "Northlake",
+      "stage": "Won",
+      "amount": 25000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Nora Moore",
+      "email": "nora@northlake.example",
+      "created": "2026-10-29T10:15:00Z"
+    },
+    {
+      "id": "deal-48",
+      "name": "Silverline",
+      "stage": "Won",
+      "amount": 16600,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Roy Chang",
+      "email": "roy@silverline.example",
+      "created": "2026-11-17T10:15:00Z"
+    },
+    {
+      "id": "deal-49",
+      "name": "Bloom & Co",
+      "stage": "Won",
+      "amount": 11200,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Mira Kwan",
+      "email": "mira@bloomco.example",
+      "created": "2026-11-18T10:15:00Z"
+    },
+    {
+      "id": "deal-50",
+      "name": "Bluejay",
+      "stage": "Won",
+      "amount": 14500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Luis Mora",
+      "email": "luis@bluejay.example",
+      "created": "2026-11-21T10:15:00Z"
+    },
+    {
+      "id": "deal-51",
+      "name": "Cedar Grove",
+      "stage": "Lost",
+      "amount": 18500,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Sarah Kim",
+      "email": "sarah@cedargrove.example",
+      "created": "2026-11-21T10:15:00Z"
+    },
+    {
+      "id": "deal-52",
+      "name": "Fable",
+      "stage": "Lost",
+      "amount": 21000,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "grace-hopper"
+        }
+      ],
+      "contact": "Theo James",
+      "email": "theo@fable.example",
+      "created": "2026-11-27T10:15:00Z"
+    },
+    {
+      "id": "deal-53",
+      "name": "Rainier",
+      "stage": "Won",
+      "amount": 24200,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "adele-goldberg"
+        }
+      ],
+      "contact": "Claire Cole",
+      "email": "claire@rainier.example",
+      "created": "2026-11-27T10:15:00Z"
+    },
+    {
+      "id": "deal-54",
+      "name": "Common Thread",
+      "stage": "Won",
+      "amount": 15800,
+      "owner": [
+        {
+          "table": "notion_user",
+          "id": "ada-lovelace"
+        }
+      ],
+      "contact": "Jo Park",
+      "email": "jo@commonthread.example",
+      "created": "2026-11-27T10:15:00Z"
+    }
+  ]
+}

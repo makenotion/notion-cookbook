@@ -253,6 +253,25 @@
       }
     },
     {
+      "id": "sales-crm",
+      "title": "Sales CRM custom block",
+      "summary": "Track deals and follow-ups in Notion, chart pipeline changes and compare closed sales over time with an optional Deal history database.",
+      "path": "workers/templates/custom-blocks/sales-crm",
+      "kind": "worker-custom-block",
+      "status": "ready",
+      "language": "typescript",
+      "runtime": "node",
+      "integrations": ["notion-workers", "notion-custom-blocks"],
+      "entrypoints": ["src/index.ts"],
+      "commands": {
+        "install": "npm install",
+        "check": "npm run check",
+        "test": "npm test",
+        "build": "npm run build",
+        "deploy": "ntn workers deploy --name sales-crm"
+      }
+    },
+    {
       "id": "whiteboard",
       "title": "Whiteboard custom block",
       "summary": "Render a freeform whiteboard with sticky notes, pen, lines, and arrows inside a Notion page, persisted to a Whiteboard items database.",
