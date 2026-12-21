@@ -113,6 +113,12 @@ and a **webhook** handles events from another service. See the complete
 | -------------------------------------------- | ------------------------------------------------------------- |
 | Scaffold a new Worker from the base template | [Default Worker template](workers/templates/workers-default/) |
 
+### Custom blocks
+
+Use the [Sales CRM custom block](workers/templates/custom-blocks/sales-crm/) to
+track deals and plan follow-ups. The [setup guide](workers/templates/custom-blocks/sales-crm/GUIDE.md)
+covers the local sample and optional deal history automation.
+
 ### Sync external data into Notion
 
 | Task                                                                 | Worker                                                                | Source      |
