@@ -546,44 +546,15 @@
 	color: var(--content-secondary);
 }
 
-/* --- Empty state ------------------------------------------------------------- */
-
-.oc-empty-wrap {
-	box-sizing: border-box;
-	height: 100%;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	padding: var(--spacing-24);
+.oc-setup-label {
+	position: absolute;
+	top: var(--spacing-8);
+	left: 0;
+	right: 0;
 	text-align: center;
-}
-
-.oc-empty-mark {
-	width: 40px;
-	height: 40px;
-	display: grid;
-	place-items: center;
-	margin-bottom: var(--spacing-12);
-	border: 1px dashed var(--border-strong);
-	border-radius: var(--radius-12);
-	color: var(--content-tertiary);
-	font-size: var(--text-body);
-	font-variant-numeric: tabular-nums;
-}
-
-.oc-empty-title {
-	color: var(--content-primary);
-	font-size: var(--text-body);
-	font-weight: var(--font-weight-semibold);
-}
-
-.oc-empty-body {
-	max-width: 280px;
-	margin: var(--spacing-4) 0 0;
 	color: var(--content-secondary);
-	font-size: var(--text-body-sm);
-	line-height: var(--text-body-sm--line-height);
+	font-size: var(--text-body-xs);
+	pointer-events: none;
 }
 
 .oc-sr-only {
