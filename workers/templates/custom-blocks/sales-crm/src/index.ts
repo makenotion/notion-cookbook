@@ -16,6 +16,20 @@ worker.customBlock("salesCrm", {
   slashCommand: "sales-crm",
   version: 1,
   dataSources: {
+    syncedDeals: {
+      name: "Synced deals",
+      description: "Optional read-only CRM data imported from Salesforce.",
+      properties: {
+        name: { name: "Name", type: "title" },
+        stage: { name: "Stage", type: "select" },
+        amount: { name: "Amount", type: "number" },
+        owner: { name: "Owner", type: "rich_text" },
+        closed: { name: "Is Closed", type: "checkbox" },
+        closeDate: { name: "Close Date", type: "date" },
+        won: { name: "Is Won", type: "checkbox" },
+        link: { name: "Opportunity Link", type: "url" },
+      },
+    },
     deals: {
       name: "Deals",
       description: "One row per sales opportunity.",
@@ -88,7 +102,11 @@ worker.customBlock("salesCrm", {
   grants: [
     {
       action: "page.read",
-      resource: ["data_source:deals", "data_source:history"],
+      resource: [
+        "data_source:deals",
+        "data_source:history",
+        "data_source:syncedDeals",
+      ],
     },
     {
       action: "page.insert",
