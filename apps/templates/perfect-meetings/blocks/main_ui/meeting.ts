@@ -5,9 +5,9 @@ import type {
 
 // Pure helpers for picking and describing the current or next meeting.
 
-export type PageRow = Pick<
+export type PageRow = { pageId: string } & Pick<
   NotionPageData,
-  "pageKey" | "getPropertyByKey" | "createdTime" | "lastEditedTime"
+  "getPropertyByKey" | "createdTime" | "lastEditedTime"
 >
 
 const HOUR_MS = 60 * 60 * 1000
@@ -69,18 +69,18 @@ export function dateRange(
   if (property?.type !== "date" || property.date === null) return null
   const date = property.date
   const allDay = !date.start.includes("T")
-  const startMs = parseNotionDate(date.start, date.time_zone, allDay)
+  const startMs = parseNotionDate(date.start, date.timeZone, allDay)
   if (startMs === null) return null
   if (allDay) {
     const endMidnight = date.end
-      ? parseNotionDate(date.end, date.time_zone, true)
+      ? parseNotionDate(date.end, date.timeZone, true)
       : localMidnightMs(date.start)
     const endMs = endMidnight === null ? null : nextLocalMidnight(endMidnight)
     if (endMs === null) return null
     return { startMs, endMs, allDay: true }
   }
   const endMs = date.end
-    ? parseNotionDate(date.end, date.time_zone, false)
+    ? parseNotionDate(date.end, date.timeZone, false)
     : startMs + HOUR_MS
   if (endMs === null) return null
   return { startMs, endMs, allDay: false }
@@ -118,18 +118,10 @@ export function splitEmails(value: string): string[] {
 export function text(
   value: NotionPagePropertyValue | null | undefined
 ): string {
-  if (!value) return ""
-  if (value.type === "title") {
-    return value.title
-      .map((segment) => segment["plain_text"])
-      .filter((part): part is string => typeof part === "string")
-      .join("")
-  }
-  if (value.type === "rich_text") {
-    return value.rich_text
-      .map((segment) => segment["plain_text"])
-      .filter((part): part is string => typeof part === "string")
-      .join("")
+  if (!value || value.restricted) return ""
+  if (value.type === "title" || value.type === "rich_text") {
+    const segments = value.type === "title" ? value.title : value.richText
+    return segments.map((segment) => segment.plainText).join("")
   }
   if (value.type === "select") {
     return value.select?.name ?? ""
@@ -144,14 +136,14 @@ export function text(
     return value.email ?? ""
   }
   if (value.type === "phone_number") {
-    return value.phone_number ?? ""
+    return value.phoneNumber ?? ""
   }
   return ""
 }
 
 /** Rows ordered by start time, dropping duplicates by ID. */
 export function sortByStart<Row extends PageRow>(rows: readonly Row[]): Row[] {
-  const unique = [...new Map(rows.map((row) => [row.pageKey, row])).values()]
+  const unique = [...new Map(rows.map((row) => [row.pageId, row])).values()]
   const start = (row: Row) =>
     dateRange(row.getPropertyByKey("When"))?.startMs ?? Infinity
   return unique.sort((a, b) => start(a) - start(b))

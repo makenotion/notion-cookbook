@@ -1,12 +1,12 @@
-import type { NotionDateInput } from "@notionhq/custom-blocks"
+import type { NotionDate } from "@notionhq/custom-blocks"
 import type { NotionPagePropertyValue } from "@notionhq/custom-blocks/pages"
 import type { PageRow } from "../blocks/main_ui/meeting.js"
 
-type PropertyFixture = string | NotionDateInput | NotionPagePropertyValue | null
+type PropertyFixture = string | NotionDate | NotionPagePropertyValue | null
 export type PageProperties = Record<string, PropertyFixture>
 
 export function pageRow(
-  pageKey: string,
+  pageId: string,
   values: PageProperties,
   metadata: {
     createdTime?: string | null
@@ -18,7 +18,7 @@ export function pageRow(
     properties[key] = propertyValue(key, value)
   }
   return {
-    pageKey,
+    pageId,
     properties,
     createdTime: metadata.createdTime ?? null,
     lastEditedTime: metadata.lastEditedTime ?? null,
@@ -31,7 +31,7 @@ export function propertyValue(
   value: PropertyFixture
 ): NotionPagePropertyValue | null {
   if (typeof value === "string") {
-    return { id, type: "rich_text", rich_text: [{ plain_text: value }] }
+    return { id, type: "rich_text", richText: [{ plainText: value }] }
   }
   if (value && "start" in value) {
     return { id, type: "date", date: value }

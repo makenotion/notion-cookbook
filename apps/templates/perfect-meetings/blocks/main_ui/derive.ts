@@ -14,11 +14,6 @@ import {
 
 // The block reads four live queries: one each for Meetings, Workflow runs,
 // People, and Companies. Everything else is derived here, in memory.
-//
-// Why so few: the SDK re-sends every subscription's query whenever the host
-// reports a change to that data source. During research the workflows write
-// many Meetings, People, and Companies rows, so each extra subscription
-// multiplies the requests.
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -43,8 +38,8 @@ export function meetingsQuery(windowStart: string): DataSourceQueryOptions {
   return {
     filter: {
       and: [
-        { key: "When", date: { on_or_after: windowStart } },
-        { key: "Status", select: { does_not_equal: "Cancelled" } },
+        { key: "When", date: { onOrAfter: windowStart } },
+        { key: "Status", select: { doesNotEqual: "Cancelled" } },
       ],
     },
     sorts: [{ key: "When", direction: "ascending" }],
@@ -125,7 +120,7 @@ export function deriveRuns(rows: readonly PageRow[]): {
   return {
     latestRun: latest
       ? {
-          id: latest.pageKey,
+          id: latest.pageId,
           status: text(latest.getPropertyByKey("Status")) || null,
           startedMs: runStartedMs(latest),
           finishedMs: dateMs(latest.getPropertyByKey("Finished")),

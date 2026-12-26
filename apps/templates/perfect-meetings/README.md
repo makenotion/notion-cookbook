@@ -176,13 +176,10 @@ People and company research continue independently and do not disable sync.
 The block reads four live queries (`blocks/main_ui/derive.ts`): Meetings
 from local midnight 3 days ago onward (up to 200, not cancelled), the 10
 newest Workflow runs, People, and Companies. The next meeting, Today,
-progress, and populated signals are all derived from those rows. The SDK
-re-sends every subscription's query whenever the host reports a change to
-its data source, with no debounce, so research writes multiply requests per
-subscription; keep the count low. The Meetings window changes once a day,
-so the query is not replaced between renders. When a query fails before any
-rows have loaded, the block shows the error with **Retry**, not an empty
-state.
+progress, and populated signals are all derived from those rows. The Meetings
+window changes once a day, so the query is not replaced between renders. When
+a query fails before any rows have loaded, the block shows the error with
+**Retry**.
 
 Every empty state in the ready UI explains what was checked and puts the next
 action first: **Sync now**, **Retry sync**, or **View next meeting** when today

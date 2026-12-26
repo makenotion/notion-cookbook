@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import type { NotionDateInput } from "@notionhq/custom-blocks"
+import type { NotionDate } from "@notionhq/custom-blocks"
 import type { PageRow } from "../blocks/main_ui/meeting.js"
 import { pageRow, propertyValue } from "./pageFixtures.js"
 import {
@@ -17,14 +17,14 @@ import {
   wallTimeToMs,
 } from "../blocks/main_ui/meeting.js"
 
-function row(id: string, when: NotionDateInput): PageRow {
+function row(id: string, when: NotionDate): PageRow {
   return pageRow(id, { When: when })
 }
 
-const timed = (date: string, start: string, end: string): NotionDateInput => ({
+const timed = (date: string, start: string, end: string): NotionDate => ({
   start: `${date}T${start}:00`,
   end: `${date}T${end}:00`,
-  time_zone: "America/Los_Angeles",
+  timeZone: "America/Los_Angeles",
 })
 
 describe("dateRange", () => {
@@ -69,7 +69,7 @@ describe("dateRange", () => {
         propertyValue("when", {
           start: "2026-03-08T10:00:00",
           end: "2026-03-08T11:00:00",
-          time_zone: "America/Los_Angeles",
+          timeZone: "America/Los_Angeles",
         })
       )
     ).toEqual({
@@ -85,7 +85,7 @@ describe("dateRange", () => {
         propertyValue("when", {
           start: "2026-09-29T17:00:00Z",
           end: "2026-09-29T18:00:00Z",
-          time_zone: "America/Los_Angeles",
+          timeZone: "America/Los_Angeles",
         })
       )
     ).toEqual({
@@ -117,7 +117,7 @@ describe("SDK property text", () => {
       text({
         id: "title-id",
         type: "title",
-        title: [{ plain_text: "Meeting " }, { plain_text: "prep" }],
+        title: [{ plainText: "Meeting " }, { plainText: "prep" }],
       })
     ).toBe("Meeting prep")
   })
@@ -144,6 +144,12 @@ describe("SDK property text", () => {
     expect(text({ id: "empty", type: "select", select: null })).toBe("")
     expect(text(null)).toBe("")
   })
+
+  it("renders restricted title text as empty", () => {
+    expect(
+      text({ id: "title-id", type: "title", restricted: true, title: null })
+    ).toBe("")
+  })
 })
 
 describe("pickMeeting", () => {
@@ -156,17 +162,16 @@ describe("pickMeeting", () => {
 
   it("picks the meeting in progress", () => {
     expect(
-      pickMeeting(rows, Date.parse("2026-09-29T17:30:00Z"))?.row.pageKey
+      pickMeeting(rows, Date.parse("2026-09-29T17:30:00Z"))?.row.pageId
     ).toBe("now")
   })
 
   it("between meetings, an all-day event in progress beats the next meeting", () => {
     expect(
-      pickMeeting(rows, Date.parse("2026-09-29T19:00:00Z"))?.row.pageKey
+      pickMeeting(rows, Date.parse("2026-09-29T19:00:00Z"))?.row.pageId
     ).toBe("all-day")
     expect(
-      pickMeeting(rows.slice(1), Date.parse("2026-09-29T19:00:00Z"))?.row
-        .pageKey
+      pickMeeting(rows.slice(1), Date.parse("2026-09-29T19:00:00Z"))?.row.pageId
     ).toBe("later")
   })
 
@@ -232,9 +237,9 @@ describe("multi-day events", () => {
       offsite,
       offsite,
     ])
-    expect(merged.map((r) => r.pageKey)).toEqual(["offsite", "later"])
+    expect(merged.map((r) => r.pageId)).toEqual(["offsite", "later"])
     const noon = new Date(2026, 8, 29, 12).getTime()
-    expect(pickMeeting(merged, noon)?.row.pageKey).toBe("offsite")
+    expect(pickMeeting(merged, noon)?.row.pageId).toBe("offsite")
   })
 })
 
@@ -245,7 +250,7 @@ describe("layoutDay", () => {
   const at = (start: number, end: number) => ({
     start: `2026-09-29T${hhmm(start)}:00`,
     end: `2026-09-29T${hhmm(end)}:00`,
-    time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   })
   const day = dayBounds(new Date(2026, 8, 29, 12).getTime())
 
@@ -260,7 +265,7 @@ describe("layoutDay", () => {
       day
     )
     const byId = Object.fromEntries(
-      timed.map((e) => [e.row.pageKey, [e.column, e.columns]])
+      timed.map((e) => [e.row.pageId, [e.column, e.columns]])
     )
     expect(byId).toEqual({ a: [0, 2], b: [1, 2], c: [0, 2], d: [0, 1] })
   })
@@ -278,8 +283,8 @@ describe("layoutDay", () => {
       ],
       day
     )
-    expect(allDay.map((e) => e.row.pageKey)).toEqual(["offsite", "all-day"])
-    expect(timed.map((e) => e.row.pageKey)).toEqual(["meeting"])
+    expect(allDay.map((e) => e.row.pageId)).toEqual(["offsite", "all-day"])
+    expect(timed.map((e) => e.row.pageId)).toEqual(["meeting"])
   })
 })
 

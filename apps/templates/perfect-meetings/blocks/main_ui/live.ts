@@ -3,84 +3,42 @@
 
 // ---- Data source queries ---------------------------------------------------
 
-/**
- * The query rows and loading state used to keep the previous results visible
- * while a new subscription starts.
- */
-export type Snapshot<T> = {
-  items: readonly T[]
-  isLoading: boolean
-  hasMore?: boolean
-  error?: { message: string }
-}
+export type QueryEvent<T> =
+  | { status: "loading" }
+  | { status: "success"; items: readonly T[]; hasMore: boolean }
+  | { status: "error"; error: { message: string } }
 
 export type QueryState<T> = {
-  /** "init" until this subscription's query has been seen in flight. */
-  phase: "init" | "loading" | "settled"
-  /** The last settled rows, kept across resubscribes. */
+  /** The last successful rows, kept while reloading or after an error. */
   items: readonly T[]
   error?: { message: string }
   /** Whether any subscription has settled, with rows or an error. */
   loaded: boolean
-  /** Whether `items` came from a successful result (not just an error). */
+  /** Whether `items` came from a successful result. */
   hasData: boolean
   hasMore?: boolean
 }
 
-export type QueryEvent<T> =
-  | { type: "snapshot"; snapshot: Snapshot<T> }
-  | { type: "resubscribe" }
-  /**
-   * Fired a while after subscribing. If the query was never seen in flight,
-   * the latest snapshot is taken as the result rather than waiting forever.
-   */
-  | { type: "timeout"; snapshot: Snapshot<T> }
-
 export function initialQuery<T>(): QueryState<T> {
-  return { phase: "init", items: [], loaded: false, hasData: false }
+  return { items: [], loaded: false, hasData: false }
 }
 
-/**
- * Track one live query. Rows are replaced only by a settled result: a
- * not-loading snapshot after the query was seen loading, or one that has
- * rows. An empty snapshot before a query starts leaves the previous rows
- * visible, so changing a filter does not flash empty states.
- */
 export function reduceQuery<T>(
   state: QueryState<T>,
   event: QueryEvent<T>
 ): QueryState<T> {
-  switch (event.type) {
-    case "resubscribe":
-      return { ...state, phase: "init" }
-    case "timeout":
-      if (state.phase !== "init") return state
-      return settle(state, event.snapshot)
-    case "snapshot": {
-      const { snapshot } = event
-      if (snapshot.error)
-        return {
-          ...state,
-          phase: "settled",
-          error: snapshot.error,
-          loaded: true,
-        }
-      if (snapshot.isLoading) return { ...state, phase: "loading" }
-      if (state.phase === "init" && snapshot.items.length === 0) return state
-      return settle(state, snapshot)
-    }
-  }
-}
-
-function settle<T>(state: QueryState<T>, snapshot: Snapshot<T>): QueryState<T> {
-  if (snapshot.error)
-    return { ...state, phase: "settled", error: snapshot.error, loaded: true }
-  return {
-    phase: "settled",
-    items: snapshot.items,
-    loaded: true,
-    hasData: true,
-    hasMore: snapshot.hasMore,
+  switch (event.status) {
+    case "loading":
+      return state
+    case "error":
+      return { ...state, error: event.error, loaded: true }
+    case "success":
+      return {
+        items: event.items,
+        loaded: true,
+        hasData: true,
+        hasMore: event.hasMore,
+      }
   }
 }
 
