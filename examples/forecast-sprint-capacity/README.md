@@ -47,12 +47,13 @@ to comparable sprints before taking the snapshot. Keep the file private.
 
 ## Run a longer forecast in a separate process
 
-Keep the small example inline. If a larger simulation outlasts a request,
-you can queue the same function on one persistent local disk. Use Node
-24.24.0+ on 24.x or 26.15.1+ on 26.x, npm 11 and Bash or Zsh.
+Keep the small example inline. For a simulation that outlasts a request,
+try saving and finishing one local job. This optional exercise uses only
+the synthetic example. Use Node 24.24.0+ on 24.x or 26.15.1+ on 26.x, npm
+11, Bash or Zsh, tar and shasum.
 
-Already saved a request or lost the reply? Skip setup and the save. In the
-original directory, check the exact input and function first. Then
+Already tried to save this exercise? Skip setup. In the original isolated
+environment, check the same input and function first. Then
 [finish the saved forecast](#finish-a-saved-forecast).
 
 ```sh
@@ -61,15 +62,32 @@ node first-job/worker.mjs confirm sprint-1 < sprints.json
 
 ### Save a fresh request
 
-For a fresh trial, review `sprints.json` and `forecast.ts` first. The next
-command downloads the First Worker generator and creates `first-job/`.
+Use a separate disposable environment with a private disk, no credentials
+and no access to your home directory or checkout. A new folder alone
+doesn't isolate a program. Copy in only the reviewed `forecast.ts`. Never
+bring in `.env`, a real snapshot or access to a Notion workspace.
+
+Download the pinned First Worker package without running it. Check the
+archive before unpacking. Stop on any error or digest mismatch.
 
 ```sh
-npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.85.0 --init --from './forecast.ts#forecast'
+npm pack --ignore-scripts @primitivesystemsdev/first-worker@0.85.0
+file=primitivesystemsdev-first-worker-0.85.0.tgz
+echo "961ad2590e6d13f4f21b85e995236fa7866b35753359ce1527afec980744bdf0  $file" | shasum -a 256 -c - &&
+  tar -xzf "$file"
+```
+
+Disconnect the environment from the network. Review the unpacked code,
+including `package/examples/first-worker.mjs` and its imports. Only if you
+trust it, recreate the ten sample sprints and run the generator.
+
+```sh
+echo '{"shipped":[0,13,16,19,20,20,24,25,27,31],"target":60,"sprints":3}' > sprints.json
+node package/examples/first-worker.mjs --init --from './forecast.ts#forecast'
 ```
 
 Review `first-job/job.json` and the generated worker. Skip the generator's
-demo. Save the approved snapshot once.
+demo. Save the sample once.
 
 ```sh
 node first-job/worker.mjs request sprint-1 < sprints.json
