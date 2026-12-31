@@ -18,6 +18,24 @@
       }
     },
     {
+      "id": "forecast-sprint-capacity",
+      "title": "Forecast sprint capacity",
+      "summary": "Use completed sprints to estimate how often a team can finish a backlog within three sprints.",
+      "path": "examples/forecast-sprint-capacity",
+      "kind": "api-example",
+      "status": "ready",
+      "language": "typescript",
+      "runtime": "node",
+      "integrations": ["notion-api"],
+      "entrypoints": ["index.ts", "history.ts", "forecast.ts"],
+      "commands": {
+        "install": "npm install",
+        "run": "npm run sample && npm run forecast",
+        "check": "npm run check",
+        "test": "npm test"
+      }
+    },
+    {
       "id": "generate-random-data",
       "title": "Generate random data",
       "summary": "Inspect a Notion database schema and create correctly typed random rows for testing.",
