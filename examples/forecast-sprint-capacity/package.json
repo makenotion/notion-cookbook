@@ -1,0 +1,25 @@
+{
+  "name": "@notion-cookbook/forecast-sprint-capacity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estimate sprint capacity from completed sprints in a Notion data source",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=10.9.9"
+  },
+  "scripts": {
+    "sample": "node index.ts sample",
+    "snapshot": "node --env-file=.env index.ts snapshot",
+    "forecast": "node index.ts forecast",
+    "check": "tsc --noEmit",
+    "test": "node --test forecast.test.ts"
+  },
+  "dependencies": {
+    "@notionhq/client": "5.35.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}

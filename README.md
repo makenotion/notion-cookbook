@@ -93,6 +93,7 @@ See the [API examples guide](examples/) for shared setup information.
 | ------------------------------------------------------------ | -------------------------------------------------------------------------- | -------------------- |
 | Learn blocks, pages, databases, queries, and file uploads    | [Introduction to the Notion API](examples/intro-to-notion-api/)            | Notion API           |
 | Send an email when a database status changes                 | [Database email update](examples/database-email-update/)                   | Notion API, SendGrid |
+| Estimate how many points fit in the next three sprints       | [Forecast sprint capacity](examples/forecast-sprint-capacity/)             | Notion API           |
 | Fill a database with correctly typed sample rows             | [Generate random data](examples/generate-random-data/)                     | Notion API           |
 | Copy GitHub issues into a Notion database                    | [Notion–GitHub issue sync](examples/notion-github-sync/)                   | Notion API, GitHub   |
 | Update Notion tasks when linked pull requests close or merge | [Notion task–GitHub PR sync](examples/notion-task-github-pr-sync/)         | Notion API, GitHub   |
