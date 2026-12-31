@@ -1,7 +1,7 @@
 # Notion cookbook
 
 Working examples, guides, and agent skills for building with the Notion API
-and [Notion Workers](https://developers.notion.com/docs/workers). Every example
+and [Notion Workers](https://developers.notion.com/workers/get-started/overview). Every example
 is self-contained: choose a task, open its README, and run it from its own
 directory.
 
