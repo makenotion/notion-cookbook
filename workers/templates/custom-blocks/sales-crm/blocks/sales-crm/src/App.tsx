@@ -4,6 +4,7 @@ import {
 } from "@notionhq/custom-blocks/data-sources"
 import { useQuerySubscription } from "@notionhq/custom-blocks/react"
 import { lazy, Suspense, useEffect, useState } from "react"
+import { SyncedCrm } from "./SyncedCrm"
 import { EmptyState } from "./EmptyState"
 import { CrmSkeleton } from "./Skeletons"
 import type { Opportunity } from "./Crm"
@@ -26,7 +27,22 @@ const dealFields: Record<keyof Deal, string> = {
   followUp: "Follow-up",
 }
 
+const syncedSource = NotionDataSource.fromKey("syncedDeals")
+
 export function App() {
+  const [binding, setBinding] = useState<DataSourceState>({
+    status: "success",
+    type: "loading",
+  })
+  useEffect(() => syncedSource.subscribe(setBinding), [])
+  if (binding.status === "error")
+    return <p role="alert">{binding.error.message}</p>
+  if (binding.type === "loading") return <CrmSkeleton />
+  if (binding.type !== "not_bound") return <SyncedCrm source={syncedSource} />
+  return <EditableCrm />
+}
+
+function EditableCrm() {
   const [binding, setBinding] = useState<DataSourceState>({
     status: "success",
     type: "loading",

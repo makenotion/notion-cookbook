@@ -255,7 +255,7 @@
     {
       "id": "sales-crm",
       "title": "Sales CRM custom block",
-      "summary": "Track deals and follow-ups in Notion, chart pipeline changes and compare closed sales over time with an optional Deal history database.",
+      "summary": "Track deals and follow-ups, compare closed sales with optional Deal history, or display Salesforce-synced opportunities in a read-only CRM. See the recipe SALESFORCE.md for setup.",
       "path": "workers/templates/custom-blocks/sales-crm",
       "kind": "worker-custom-block",
       "status": "ready",
